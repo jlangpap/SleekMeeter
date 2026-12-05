@@ -2767,71 +2767,258 @@ body.dlg-open :not(dialog, dialog *), body.dlg-open :not(dialog, dialog *)::befo
 
 /* ====================================================================== Console (restored)
  * The original default desk, brought back from Sleekmeeter 0.21.3: a dark hardware desk under a
- * warm amber lamp, brushed modules, machined metal fader caps, and keys that light up amber (A
- * outputs, Mono, Solo) or cyan (B outputs). Its tokens match the base tokens in styles.css; they
- * are repeated here so the Settings card and anything else tagged data-theme="console" get them
- * even while another theme is on the body. */
-[data-theme="console"] {
+ * warm lamp, brushed modules, machined metal fader caps, and keys that light up when on.
+ * The same desk comes in ten variations (data-theme="console-…"). They all share the rules in
+ * "Console family" below and the metal fader caps; each only sets its own colours: the desk and
+ * lamp (--cn-desk, --cn-lamp), the modules and keys, and the lit A, B and Mute keys
+ * (--cn-a-*, --cn-b-*, --cn-m-*). Token blocks apply to the body and to the Settings cards. */
+
+/* ---------------------------------------------------------------- Console */
+[data-theme="console"], :root body[data-theme="console"] {
   --bg: #111114; --bay: #0b0b0e; --bay-edge: rgba(255, 255, 255, .035);
-  --mod-a: #2a2a32; --mod-b: #18181e; --mod-edge: #ffffff20;
+  --mod-a: #26262e; --mod-b: #17171c; --mod-edge: #ffffff20;
   --mod-shadow: 0 1px 0 rgba(0, 0, 0, .6), 0 8px 18px rgba(0, 0, 0, .35);
-  --key: #25252c; --key-hi: #2e2e36; --key-edge: rgba(255, 255, 255, .06); --key-ink: #a5a4af;
-  --well: #070709; --flyout: #1b1b21; --line: #2a2a31;
-  --ink: #eeedf2; --ink-2: #b6b5bf; --muted: #a1a0ab;
-  --amber: #f7b84a; --cyan: #46c6ec; --red: #ff5a5a; --solo: #a58cff; --on-ink: #121212;
-  --led-g: #46e07a; --led-y: #ffd34d; --led-r: #ff5a5a;
-  --led-g-off: #11261a; --led-y-off: #2c2712; --led-r-off: #2c1414;
-  --glow: 1; --focus: #ffd27a; --panel-hi: #2a2a32; --track: #0d0d10;
-  --cap-h: 38px; --cap-w: 32px;
+  --key: #2e2e36; --key-hi: #383842; --key-edge: rgba(255, 255, 255, .06); --key-ink: #b2b1bc;
+  --well: #050507; --flyout: #1b1b21; --line: #2a2a31; --track: #0d0d10; --panel-hi: #2a2a32;
+  --ink: #f3f2f7; --ink-2: #b6b5bf; --muted: #8c8b96;
+  --amber: #f2b443; --cyan: #46c6ec; --red: #ff6161; --solo: #a58cff; --on-ink: #2a1700; --focus: #ffd27a;
+  --led-g: #42e37c; --led-y: #ffd34d; --led-r: #ff5a5a;
+  --led-g-off: #10261a; --led-y-off: #2c2712; --led-r-off: #2c1414;
+  --glow: 1; --scroll: #2c2c34; --scroll-hi: #3b3b45;
   --c-slate: #a3a2ad; --c-amber: #f7b84a; --c-coral: #f58a5c; --c-rose: #ff74a6;
   --c-violet: #a58cff; --c-blue: #6ea0ff; --c-cyan: #4fd0f5; --c-green: #4fdc86;
-  --font: "Saira SC", "Segoe UI", system-ui, sans-serif;
+  --cap-w: 32px; --cap-h: 36px;
   --cap-metal: linear-gradient(180deg, #fcfcff, #c5c6cf 45%, #9698a2 52%, #dddde5);
+  --font: "Saira SC", "Segoe UI", system-ui, sans-serif;
   color-scheme: dark;
+  --cn-desk: #0c0c0f; --cn-lamp: #f2b443;
+  --cn-brush: #ffffff05; --cn-strip-shadow: inset 0 1px 0 #ffffff1c, inset 0 -1px 0 #0008, 0 10px 22px #000a;
+  --cn-key-a: #34343d; --cn-key-b: #24242b; --cn-key-shadow: 0 2px 0 #0009, inset 0 1px 0 #ffffff14;
+  --cn-a-hi: #ffd27a; --cn-a-lo: #f2a91f; --cn-a-ink: #2a1700;
+  --cn-b-hi: #8ae6ff; --cn-b-lo: #2fb8e6; --cn-b-ink: #00222c;
+  --cn-m-hi: #ff8080; --cn-m-lo: #e83a3a; --cn-m-ink: #2a0606;
+  --cn-glow: 14px; --cn-key-lit: #fff8; --cn-groove-ring: none;
 }
-[data-theme="console"] :is(.strip, .mini-row) {
-  background: linear-gradient(115deg, #ffffff09, transparent 42%), linear-gradient(var(--mod-a), var(--mod-b));
+
+/* ---------------------------------------------------------------- Console family: shared rules */
+:root body:is([data-theme="console"], [data-theme^="console-"]) { background: var(--cn-desk); }
+:root body:is([data-theme="console"], [data-theme^="console-"]) .theme-light {
+  --ambient-base: radial-gradient(ellipse 70% 45% at 50% -12%, color-mix(in srgb, var(--cn-lamp) 20%, transparent), transparent 70%), var(--cn-desk);
+  --ambient-accent: radial-gradient(ellipse 40% 26% at 50% 8%, color-mix(in srgb, var(--cn-lamp) 13%, transparent), transparent);
 }
-[data-theme="console"] :is(.btn, .route, .tog):not([aria-pressed="true"], .part, .part-muted):enabled:hover {
-  background-image: linear-gradient(#ffffff1d, transparent);
-}
-[data-theme="console"] .tog.mute[aria-pressed="true"] {
-  background-image: linear-gradient(#ffffff3b, transparent 48%, #4d0e2633);
-}
-/* A warm lamp over the desk. */
-body[data-theme="console"] {
-  background: radial-gradient(ellipse 90% 55% at 50% -10%, #f2b4431a, transparent 70%), var(--bg);
-  background-attachment: fixed;
-}
-/* The desk itself, matched to the 0.21 mock-up. */
-:root body[data-theme="console"] { --mod-a: #26262e; --mod-b: #17171c; --key: #2e2e36; --key-ink: #b2b1bc; --ink: #f3f2f7; --muted: #8c8b96; --amber: #f2b443; --cyan: #46c6ec; --red: #ff6161; --on-ink: #2a1700; --well: #050507; --led-g: #42e37c; --led-y: #ffd34d; --led-r: #ff5a5a; --led-g-off: #10261a; --led-y-off: #2c2712; --led-r-off: #2c1414; --cap-w: 32px; --cap-h: 36px; --font: "Saira SC", "Segoe UI", sans-serif; background: #0c0c0f; }
-:root body[data-theme="console"] :is(.strip, .mini-row) { background: repeating-linear-gradient(90deg, #ffffff05 0 1px, transparent 1px 3px), linear-gradient(180deg, var(--mod-a), var(--mod-b)); border-radius: 12px; box-shadow: inset 0 1px 0 #ffffff1c, inset 0 -1px 0 #0008, 0 10px 22px #000a; }
-:root body[data-theme="console"] :is(.strip .name, .mini-name, .brand-name) { font-family: "Saira SC", sans-serif; }
-:root body[data-theme="console"] .strip .name { font-size: 15px; }
-:root body[data-theme="console"] .strip .sub { color: var(--muted); }
-:root body[data-theme="console"] .strip .head .chip { background: linear-gradient(#34343d, #24242b); color: var(--acc); border-radius: 8px; box-shadow: 0 2px 0 #0009, inset 0 1px 0 #ffffff14; }
-:root body[data-theme="console"] :is(.strip-routes .route, .strip .tog, .bar .btn, .bar .keys, .route-expand) { border-radius: 6px; background: linear-gradient(#34343d, #24242b); color: var(--key-ink); box-shadow: 0 2px 0 #0009, inset 0 1px 0 #ffffff14; }
-:root body[data-theme="console"] .strip-routes .route.a[aria-pressed="true"], :root body[data-theme="console"] .strip :is(.modes .tog, .tog.mono, .tog.solo)[aria-pressed="true"] { background: linear-gradient(#ffd27a, #f2a91f); color: #2a1700; box-shadow: 0 0 14px #f2b44399, inset 0 1px 0 #fff8; }
-:root body[data-theme="console"] .strip-routes .route.b[aria-pressed="true"] { background: linear-gradient(#8ae6ff, #2fb8e6); color: #00222c; box-shadow: 0 0 14px #46c6ec99, inset 0 1px 0 #fff8; }
-:root body[data-theme="console"] .strip .tog.mute[aria-pressed="true"] { background: linear-gradient(#ff8080, #e83a3a); color: #2a0606; box-shadow: none; }
-:root body[data-theme="console"] .strip .well { background: var(--well); border-radius: 4px; box-shadow: none; }
-:root body[data-theme="console"] .fader .groove { width: 6px; margin-left: calc(6px / -2); border-radius: 4px; background: var(--well); box-shadow: none; border: 0; }
-:root body[data-theme="console"] .fader .groove::before { display: none; }
-:root body[data-theme="console"] .fader .thumb { border-radius: 5px; background: repeating-linear-gradient(180deg, #0000001f 0 1px, transparent 1px 4px), linear-gradient(180deg, #fbfbfd, #c9c9d1 45%, #8f8f98 52%, #dcdce2); box-shadow: 0 6px 12px #000c, inset 0 1px 0 #fff; filter: none; clip-path: none; overflow: hidden; }
-:root body[data-theme="console"] .fader .thumb::after { content: ""; display: block; position: absolute; left: 4px; right: 4px; width: auto; top: calc(50% - 1px); height: 2px; margin: 0; border-radius: 1px; background: var(--acc); box-shadow: none; font-size: 0; transform: none; }
+:is([data-theme="console"], [data-theme^="console-"]) :is(.btn, .route, .tog):not([aria-pressed="true"], .part, .part-muted):enabled:hover { background-image: linear-gradient(#ffffff1d, transparent); }
+:is([data-theme="console"], [data-theme^="console-"]) .tog.mute[aria-pressed="true"] { background-image: linear-gradient(#ffffff3b, transparent 48%, #4d0e2633); }
+/* Brushed modules. */
+:root body:is([data-theme="console"], [data-theme^="console-"]) :is(.strip, .mini-row) { background: repeating-linear-gradient(90deg, var(--cn-brush) 0 1px, transparent 1px 3px), linear-gradient(180deg, var(--mod-a), var(--mod-b)); border-radius: 12px; box-shadow: var(--cn-strip-shadow); }
+:root body:is([data-theme="console"], [data-theme^="console-"]) :is(.strip .name, .mini-name, .brand-name) { font-family: "Saira SC", sans-serif; }
+:root body:is([data-theme="console"], [data-theme^="console-"]) .strip .name { font-size: 15px; }
+:root body:is([data-theme="console"], [data-theme^="console-"]) .strip .sub { color: var(--muted); }
+:root body:is([data-theme="console"], [data-theme^="console-"]) .strip .head .chip { background: linear-gradient(var(--cn-key-a), var(--cn-key-b)); color: var(--acc); border-radius: 8px; box-shadow: var(--cn-key-shadow); }
+/* Hardware keys, lit when on: A outputs, Mono and Solo; B outputs; Mute. */
+:root body:is([data-theme="console"], [data-theme^="console-"]) :is(.strip-routes .route, .strip .tog, .bar .btn, .bar .keys, .route-expand) { border-radius: 6px; background: linear-gradient(var(--cn-key-a), var(--cn-key-b)); color: var(--key-ink); box-shadow: var(--cn-key-shadow); }
+:root body:is([data-theme="console"], [data-theme^="console-"]) .strip-routes .route.a[aria-pressed="true"], :root body:is([data-theme="console"], [data-theme^="console-"]) .strip :is(.modes .tog, .tog.mono, .tog.solo)[aria-pressed="true"] { background: linear-gradient(var(--cn-a-hi), var(--cn-a-lo)); color: var(--cn-a-ink); box-shadow: 0 0 var(--cn-glow) color-mix(in srgb, var(--cn-a-lo) 60%, transparent), inset 0 1px 0 var(--cn-key-lit); }
+:root body:is([data-theme="console"], [data-theme^="console-"]) .strip-routes .route.b[aria-pressed="true"] { background: linear-gradient(var(--cn-b-hi), var(--cn-b-lo)); color: var(--cn-b-ink); box-shadow: 0 0 var(--cn-glow) color-mix(in srgb, var(--cn-b-lo) 60%, transparent), inset 0 1px 0 var(--cn-key-lit); }
+:root body:is([data-theme="console"], [data-theme^="console-"]) .strip .tog.mute[aria-pressed="true"] { background: linear-gradient(var(--cn-m-hi), var(--cn-m-lo)); color: var(--cn-m-ink); box-shadow: none; }
+/* Meters and fader slots. */
+:root body:is([data-theme="console"], [data-theme^="console-"]) .strip .well { background: var(--well); border-radius: 4px; box-shadow: none; }
+:root body:is([data-theme="console"], [data-theme^="console-"]) .fader .groove { width: 6px; margin-left: calc(6px / -2); border-radius: 4px; background: var(--well); box-shadow: var(--cn-groove-ring); border: 0; }
+:root body:is([data-theme="console"], [data-theme^="console-"]) .fader .groove::before { display: none; }
+/* The original metal fader caps, the same in every variation: machined ridges and a line in the channel's colour. */
+:root body:is([data-theme="console"], [data-theme^="console-"]) .fader .thumb { border-radius: 5px; background: repeating-linear-gradient(180deg, #0000001f 0 1px, transparent 1px 4px), linear-gradient(180deg, #fbfbfd, #c9c9d1 45%, #8f8f98 52%, #dcdce2); box-shadow: 0 6px 12px #000c, inset 0 1px 0 #fff; filter: none; clip-path: none; overflow: hidden; }
+:root body:is([data-theme="console"], [data-theme^="console-"]) .fader .thumb::after { content: ""; display: block; position: absolute; left: 4px; right: 4px; width: auto; top: calc(50% - 1px); height: 2px; margin: 0; border-radius: 1px; background: var(--acc); box-shadow: none; font-size: 0; transform: none; }
 /* The light that glints across a fader cap (Full motion). */
-:root body[data-theme="console"] .fader .thumb::before { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, #ffffffb0 50%, transparent 65%); transform: translateX(-120%); }
-:root body[data-theme="console"] .strip .readout { font-family: "Saira SC", "Segoe UI", sans-serif; color: var(--ink); background: transparent; }
-:root body[data-theme="console"] .theme-light { --ambient-base: radial-gradient(ellipse 70% 45% at 50% -12%, #f2b44333, transparent 70%), #0c0c0f; --ambient-accent: radial-gradient(ellipse 40% 26% at 50% 8%, #f2b44322, transparent); }
+:root body:is([data-theme="console"], [data-theme^="console-"]) .fader .thumb::before { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, #ffffffb0 50%, transparent 65%); transform: translateX(-120%); }
+:root body:is([data-theme="console"], [data-theme^="console-"]) .strip .readout { font-family: "Saira SC", "Segoe UI", sans-serif; color: var(--ink); background: transparent; }
 /* Theme-picker sample. */
-.theme-card[data-theme="console"] .tc-desk { background: radial-gradient(ellipse 80% 60% at 50% -20%, #f2b44333, transparent 70%), #0c0c0f; }
-.theme-card[data-theme="console"] .tc-mod { border-radius: 5px; background: repeating-linear-gradient(90deg, #ffffff05 0 1px, transparent 1px 3px), linear-gradient(180deg, #26262e, #17171c); box-shadow: inset 0 1px 0 #ffffff1c, 0 0 0 1px #000; }
-.theme-card[data-theme="console"] .tc-cap { border-radius: 2px; background: linear-gradient(180deg, #fbfbfd, #c9c9d1 45%, #8f8f98 52%, #dcdce2); }
-.theme-card[data-theme="console"] .tc-keys i.on { box-shadow: 0 0 5px currentColor; }
+.theme-card:is([data-theme="console"], [data-theme^="console-"]) .tc-desk { background: radial-gradient(ellipse 80% 60% at 50% -20%, color-mix(in srgb, var(--cn-lamp) 20%, transparent), transparent 70%), var(--cn-desk); }
+.theme-card:is([data-theme="console"], [data-theme^="console-"]) .tc-mod { border-radius: 5px; background: repeating-linear-gradient(90deg, var(--cn-brush) 0 1px, transparent 1px 3px), linear-gradient(180deg, var(--mod-a), var(--mod-b)); box-shadow: var(--cn-strip-shadow); }
+.theme-card:is([data-theme="console"], [data-theme^="console-"]) .tc-cap { border-radius: 2px; background: linear-gradient(180deg, #fbfbfd, #c9c9d1 45%, #8f8f98 52%, #dcdce2); }
+.theme-card:is([data-theme="console"], [data-theme^="console-"]) .tc-keys i.on { box-shadow: 0 0 calc(var(--cn-glow) / 3) currentColor; }
 /* Motion: the lamp drifts and lit keys flicker like a lamp (Subtle and Full); fader caps glint (Full). */
 @media (prefers-reduced-motion: no-preference) {
-  body[data-theme="console"]:not([data-theme-motion="off"]) .theme-light::before { animation: ambient-drift 30s ease-in-out infinite alternate; }
-  body[data-theme="console"]:not([data-theme-motion="off"]) .route[aria-pressed="true"] { animation: mk-lamp 3.6s ease-in-out infinite; }
-  body[data-theme="console"][data-theme-motion="full"] .thumb::before { animation: mk-sheen 5.5s ease-in-out infinite; }
+  body:is([data-theme="console"], [data-theme^="console-"]):not([data-theme-motion="off"]) .theme-light::before { animation: ambient-drift 30s ease-in-out infinite alternate; }
+  body:is([data-theme="console"], [data-theme^="console-"]):not([data-theme-motion="off"], [data-theme="console-stealth"], [data-theme="console-contrast"]) .route[aria-pressed="true"] { animation: mk-lamp 3.6s ease-in-out infinite; }
+  body:is([data-theme="console"], [data-theme^="console-"])[data-theme-motion="full"] .thumb::before { animation: mk-sheen 5.5s ease-in-out infinite; }
 }
 @keyframes mk-lamp { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.14); } 52% { filter: brightness(.94); } 54% { filter: brightness(1.1); } }
+
+/* ---------------------------------------------------------------- Console variations */
+/* Studio White: a daylight studio desk, the only light one. */
+[data-theme="console-white"], :root body[data-theme="console-white"] {
+  --bg: #eeeef2; --bay: #e2e2e8; --bay-edge: #ffffff; --bay-shadow: inset 0 1px 3px #0000001a;
+  --mod-a: #fafafc; --mod-b: #e4e4ea; --mod-edge: #ffffff; --mod-shadow: 0 4px 12px #0000001f;
+  --key: #f1f1f5; --key-hi: #ffffff; --key-edge: #0000001a; --key-ink: #4a4a55;
+  --well: #cfcfd7; --flyout: #fbfbfd; --line: #d0d0d8; --track: #d6d6dd; --panel-hi: #ffffff;
+  --field: #ffffff; --rail: #d6d6dd; --switch: #cfcfd7;
+  --ink: #1d1d22; --ink-2: #3c3c45; --muted: #6c6c78;
+  --amber: #d88c0a; --cyan: #2f8fe6; --red: #d93a3a; --solo: #7a5cf0; --on-ink: #2a1700; --focus: #2f8fe6;
+  --led-g: #1fae55; --led-y: #e0a800; --led-r: #e0403a;
+  --led-g-off: #b9d8c4; --led-y-off: #e6dcb4; --led-r-off: #e8c4c4;
+  --glow: .3; --scroll: #c9c9d2; --scroll-hi: #b0b0ba;
+  --c-slate: #6f6e7a; --c-amber: #d88c0a; --c-coral: #e06a3a; --c-rose: #e0457f;
+  --c-violet: #7a5cf0; --c-blue: #2f6fe6; --c-cyan: #1a9fc9; --c-green: #1f9e57;
+  color-scheme: light;
+  --cn-desk: #eeeef2; --cn-lamp: #ffd27a;
+  --cn-brush: #00000005; --cn-strip-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 #0000001a, 0 0 0 1px #00000012, 0 6px 16px #0000001f;
+  --cn-key-a: #ffffff; --cn-key-b: #e3e3e9; --cn-key-shadow: 0 1px 0 #00000026, inset 0 1px 0 #fff, 0 0 0 1px #0000001a;
+  --cn-a-hi: #ffcf6b; --cn-a-lo: #f2a91f; --cn-a-ink: #3a2400;
+  --cn-b-hi: #7cc4ff; --cn-b-lo: #2f8fe6; --cn-b-ink: #00213f;
+  --cn-m-hi: #ff8a8a; --cn-m-lo: #e5484d; --cn-m-ink: #2a0505;
+  --cn-glow: 8px;
+}
+:root body[data-theme="console-white"] .fader .thumb { box-shadow: 0 4px 8px #0000004d, inset 0 1px 0 #fff, 0 0 0 1px #0000002a; }
+
+/* Midnight Blue: a broadcast desk in a dark control room. */
+[data-theme="console-midnight"], :root body[data-theme="console-midnight"] {
+  --bg: #0c101a; --bay: #070a11; --mod-a: #1b2131; --mod-b: #111522; --mod-edge: #ffffff1c;
+  --key: #283149; --key-hi: #313b56; --key-ink: #aab6cc;
+  --well: #04060b; --flyout: #151a27; --line: #232b3d; --track: #080b13; --panel-hi: #1f2638;
+  --ink: #eef3fb; --ink-2: #b9c3d6; --muted: #7f8aa3;
+  --amber: #9cc1ff; --cyan: #46c6ec; --red: #ff6170; --on-ink: #0d1626; --focus: #9cc1ff;
+  --led-g-off: #0d2018; --led-y-off: #262312; --led-r-off: #2a1418; --scroll: #283149; --scroll-hi: #34405c;
+  --c-amber: #ffc46b; --c-blue: #9cc1ff; --c-cyan: #46c6ec; --c-green: #6be0b0;
+  --cn-desk: #090c14; --cn-lamp: #4d9bff;
+  --cn-key-a: #283149; --cn-key-b: #1a2133;
+  --cn-a-hi: #f4f8ff; --cn-a-lo: #c9d6ea; --cn-a-ink: #0d1626;
+  --cn-b-hi: #8ae6ff; --cn-b-lo: #2fb8e6; --cn-b-ink: #00222c;
+}
+
+/* Vintage: a 1970s analog desk in walnut and cream. */
+[data-theme="console-vintage"], :root body[data-theme="console-vintage"] {
+  --bg: #17120d; --bay: #0e0b08; --mod-a: #35302a; --mod-b: #221d18; --mod-edge: #ffe9c41f;
+  --key: #433b33; --key-hi: #4d443b; --key-ink: #cbb89a;
+  --well: #0b0806; --flyout: #241f19; --line: #3a322a; --track: #100c09; --panel-hi: #3a332c;
+  --ink: #f6ead2; --ink-2: #d6c6a8; --muted: #a8977c;
+  --amber: #ff9a3c; --cyan: #e5d3ac; --red: #e5533a; --solo: #b5c46a; --on-ink: #2a1300; --focus: #ffb877;
+  --led-g: #9ccf5a; --led-y: #ffc44a; --led-r: #ff5a3a;
+  --led-g-off: #1c2410; --led-y-off: #2c2410; --led-r-off: #2c140e; --scroll: #433b33; --scroll-hi: #554a40;
+  --c-slate: #b3a68f; --c-amber: #ff9a3c; --c-coral: #f07f4a; --c-rose: #e88a8a;
+  --c-violet: #b9a0d8; --c-blue: #8fb1c9; --c-cyan: #a8cfc0; --c-green: #b5c46a;
+  --cn-desk: #14100c; --cn-lamp: #ff9a3c; --cn-brush: #ffe9c406;
+  --cn-key-a: #433b33; --cn-key-b: #2c2620;
+  --cn-a-hi: #ffb877; --cn-a-lo: #f07f22; --cn-a-ink: #2a1300;
+  --cn-b-hi: #fbf1dc; --cn-b-lo: #e5d3ac; --cn-b-ink: #3a2a10;
+  --cn-m-hi: #ff8a6a; --cn-m-lo: #d9442a; --cn-m-ink: #2a0802;
+}
+/* Walnut cheeks down each module's sides. */
+:root body[data-theme="console-vintage"] .strip { box-shadow: inset 4px 0 0 #5a3a22, inset -4px 0 0 #5a3a22, var(--cn-strip-shadow); }
+
+/* Red Room: a live-sound desk under red work lights. Mute is amber so it stands apart from the red keys. */
+[data-theme="console-redroom"], :root body[data-theme="console-redroom"] {
+  --bg: #100c0d; --bay: #0a0708; --mod-a: #221a1d; --mod-b: #141012; --mod-edge: #ffffff1a;
+  --key: #30262a; --key-hi: #3a2f33; --key-ink: #c2b1b6;
+  --well: #050304; --flyout: #1c1618; --line: #2e2326; --track: #0a0708; --panel-hi: #2a2023;
+  --ink: #f7eef0; --ink-2: #d2c4c8; --muted: #9a8a8f;
+  --amber: #ff5a5a; --cyan: #f2f2f5; --red: #ff6161; --on-ink: #2a0505; --focus: #ff8a8a;
+  --led-g-off: #10241a; --led-y-off: #2c2612; --led-r-off: #2e1214;
+  --c-amber: #ffb84a; --c-coral: #ff9a6b; --c-rose: #ff6b8a;
+  --cn-desk: #0d0a0b; --cn-lamp: #ff3b3b;
+  --cn-key-a: #30262a; --cn-key-b: #201a1c;
+  --cn-a-hi: #ff8a8a; --cn-a-lo: #e43b3b; --cn-a-ink: #2a0505;
+  --cn-b-hi: #ffffff; --cn-b-lo: #d9d9de; --cn-b-ink: #1a1a1d;
+  --cn-m-hi: #ffcf6b; --cn-m-lo: #f0a020; --cn-m-ink: #2a1700;
+}
+
+/* Brushed Gold: a luxury hi-fi look with gold hairlines. */
+[data-theme="console-gold"], :root body[data-theme="console-gold"] {
+  --bg: #11100d; --bay: #0a0908; --mod-a: #25231f; --mod-b: #171613; --mod-edge: #e8c27a33;
+  --key: #35322b; --key-hi: #3f3b33; --key-ink: #c9bfa8;
+  --well: #060504; --flyout: #1c1a16; --line: #3a352a; --track: #0a0908; --panel-hi: #2d2a24;
+  --ink: #f7f1e4; --ink-2: #d8cfba; --muted: #9c9382;
+  --amber: #e8c27a; --cyan: #f1e2c0; --red: #ff6a5a; --on-ink: #2a1d02; --focus: #f6dca3;
+  --c-amber: #e8c27a; --c-cyan: #a8d8d0; --c-green: #c7d68a;
+  --cn-desk: #0e0d0b; --cn-lamp: #e8c27a;
+  --cn-strip-shadow: inset 0 0 0 1px #e8c27a40, inset 0 1px 0 #ffe9b833, inset 0 -1px 0 #0008, 0 10px 22px #000a;
+  --cn-key-a: #35322b; --cn-key-b: #25231e; --cn-key-shadow: 0 2px 0 #0009, inset 0 1px 0 #ffe9b81f, 0 0 0 1px #e8c27a26;
+  --cn-a-hi: #f6dca3; --cn-a-lo: #d6a94e; --cn-a-ink: #2a1d02;
+  --cn-b-hi: #fff4dc; --cn-b-lo: #e8d3a6; --cn-b-ink: #2f2410;
+}
+
+/* Forest: a calm green desk for late nights. */
+[data-theme="console-forest"], :root body[data-theme="console-forest"] {
+  --bg: #0e120e; --bay: #080a08; --mod-a: #202820; --mod-b: #141a15; --mod-edge: #ffffff1a;
+  --key: #2c362e; --key-hi: #354037; --key-ink: #b0c2b5;
+  --well: #040605; --flyout: #181e19; --line: #263027; --track: #080a08; --panel-hi: #253026;
+  --ink: #eef5ef; --ink-2: #c4d2c8; --muted: #83938a;
+  --amber: #4fdc86; --cyan: #3fd0c0; --red: #ff6a6a; --on-ink: #03200f; --focus: #8ff0b4;
+  --c-amber: #e8c46a; --c-green: #4fdc86; --c-cyan: #3fd0c0; --c-blue: #7fb8e8;
+  --cn-desk: #0b0e0b; --cn-lamp: #4fdc86;
+  --cn-key-a: #2c362e; --cn-key-b: #1d241f;
+  --cn-a-hi: #8ff0b4; --cn-a-lo: #3fc777; --cn-a-ink: #03200f;
+  --cn-b-hi: #7ff0e2; --cn-b-lo: #2fbfae; --cn-b-ink: #002520;
+}
+
+/* Ultraviolet: a club desk under blacklight. */
+[data-theme="console-uv"], :root body[data-theme="console-uv"] {
+  --bg: #100c18; --bay: #09070e; --mod-a: #211a2e; --mod-b: #15101f; --mod-edge: #ffffff1c;
+  --key: #30263f; --key-hi: #3a2f4b; --key-ink: #bcb0d0;
+  --well: #05030a; --flyout: #1a1424; --line: #2d2440; --track: #09070e; --panel-hi: #2a2139;
+  --ink: #f4eefc; --ink-2: #d0c6e0; --muted: #8f84a3;
+  --amber: #e45cff; --cyan: #8f7bff; --red: #ff5a8a; --solo: #5cf0ff; --on-ink: #2a0533; --focus: #f2a3ff;
+  --led-g: #5cf0b4; --led-y: #ffe45c; --led-r: #ff4f8a;
+  --c-amber: #ffc46b; --c-violet: #b39bff; --c-rose: #ff6bd0; --c-cyan: #5cf0ff;
+  --cn-desk: #0d0a14; --cn-lamp: #a35cff;
+  --cn-key-a: #30263f; --cn-key-b: #20192c;
+  --cn-a-hi: #f2a3ff; --cn-a-lo: #d24ff0; --cn-a-ink: #2a0533;
+  --cn-b-hi: #b9adff; --cn-b-lo: #7d68ff; --cn-b-ink: #120a3a;
+}
+
+/* Stealth: everything dimmed for gaming and streaming at night. No lamp and no glow. */
+[data-theme="console-stealth"], :root body[data-theme="console-stealth"] {
+  --bg: #0a0a0b; --bay: #060607; --mod-a: #141416; --mod-b: #0e0e10; --mod-edge: #ffffff0f;
+  --key: #1c1c1f; --key-hi: #232327; --key-ink: #8a8a93;
+  --well: #030304; --flyout: #121214; --line: #1e1e22; --track: #060607; --panel-hi: #19191c;
+  --ink: #b4b4bb; --ink-2: #9a9aa2; --muted: #6a6a72;
+  --amber: #a88a4d; --cyan: #4d8696; --red: #b84a4a; --on-ink: #100c04; --focus: #a88a4d;
+  --led-g: #2fa85a; --led-y: #b89a3a; --led-r: #b84040;
+  --led-g-off: #0a160f; --led-y-off: #17140a; --led-r-off: #180b0b;
+  --glow: 0; --scroll: #1c1c1f; --scroll-hi: #26262a;
+  --c-slate: #7d7d86; --c-amber: #a88a4d; --c-coral: #a8735a; --c-rose: #a85a76;
+  --c-violet: #7d6ea8; --c-blue: #5a76a8; --c-cyan: #4d8696; --c-green: #4f8a66;
+  --cn-desk: #080809; --cn-lamp: transparent;
+  --cn-brush: #ffffff03; --cn-strip-shadow: inset 0 1px 0 #ffffff0d, 0 6px 14px #000c;
+  --cn-key-a: #1c1c1f; --cn-key-b: #141416; --cn-key-shadow: 0 1px 0 #000a, inset 0 1px 0 #ffffff0a;
+  --cn-a-hi: #3a3222; --cn-a-lo: #2c2618; --cn-a-ink: #d9b56a;
+  --cn-b-hi: #1f3338; --cn-b-lo: #172629; --cn-b-ink: #6fc3d6;
+  --cn-m-hi: #4a2124; --cn-m-lo: #3a191b; --cn-m-ink: #ff8a8a;
+  --cn-glow: 0px; --cn-key-lit: #ffffff14;
+}
+
+/* Copper: an industrial gunmetal desk with copper and verdigris keys. */
+[data-theme="console-copper"], :root body[data-theme="console-copper"] {
+  --bg: #0f1013; --bay: #08090a; --mod-a: #262a30; --mod-b: #191c20; --mod-edge: #ffffff1c;
+  --key: #343941; --key-hi: #3e434c; --key-ink: #b9c0c8;
+  --well: #050607; --flyout: #1b1e22; --line: #2c3036; --track: #08090a; --panel-hi: #2a2e34;
+  --ink: #eef1f4; --ink-2: #c6ccd3; --muted: #8b929b;
+  --amber: #d9824a; --cyan: #4fbfa8; --red: #ff6a5a; --on-ink: #2a1003; --focus: #f0a874;
+  --c-amber: #e0b05a; --c-coral: #d9824a; --c-cyan: #4fbfa8; --c-green: #8acf7a;
+  --cn-desk: #0c0d0f; --cn-lamp: #d9824a;
+  --cn-key-a: #343941; --cn-key-b: #23272c;
+  --cn-a-hi: #f0a874; --cn-a-lo: #c8692f; --cn-a-ink: #2a1003;
+  --cn-b-hi: #8fe3d1; --cn-b-lo: #3fae98; --cn-b-ink: #00231c;
+}
+
+/* High Contrast: pure black, white outlines and the brightest keys, for maximum readability. */
+[data-theme="console-contrast"], :root body[data-theme="console-contrast"] {
+  --bg: #000; --bay: #000; --bay-edge: #ffffff; --bay-shadow: none;
+  --mod-a: #000; --mod-b: #000; --mod-edge: #fff; --mod-shadow: none;
+  --key: #000; --key-hi: #1a1a1a; --key-edge: #fff; --key-ink: #fff;
+  --well: #000; --flyout: #000; --line: #fff; --track: #000; --panel-hi: #000; --field: #000; --rail: #000; --switch: #000;
+  --ink: #fff; --ink-2: #fff; --muted: #d0d0d0;
+  --amber: #ffd400; --cyan: #00e5ff; --red: #ff3030; --solo: #ff7bff; --on-ink: #000; --focus: #fff;
+  --led-g: #3dff6e; --led-y: #ffe400; --led-r: #ff3030;
+  --led-g-off: #0b1f10; --led-y-off: #1f1c00; --led-r-off: #240808;
+  --glow: 0; --scroll: #fff; --scroll-hi: #fff;
+  --c-slate: #e0e0e0; --c-amber: #ffd400; --c-coral: #ff8a4d; --c-rose: #ff5ab0;
+  --c-violet: #b89aff; --c-blue: #6eb4ff; --c-cyan: #00e5ff; --c-green: #3dff6e;
+  --cn-desk: #000; --cn-lamp: transparent;
+  --cn-brush: transparent; --cn-strip-shadow: 0 0 0 2px #fff;
+  --cn-key-a: #000; --cn-key-b: #000; --cn-key-shadow: 0 0 0 1.5px #fff;
+  --cn-a-hi: #fff06a; --cn-a-lo: #ffd400; --cn-a-ink: #000;
+  --cn-b-hi: #7ff4ff; --cn-b-lo: #00e5ff; --cn-b-ink: #000;
+  --cn-m-hi: #ff7070; --cn-m-lo: #ff3030; --cn-m-ink: #000;
+  --cn-glow: 0px; --cn-key-lit: transparent; --cn-groove-ring: 0 0 0 1px #fff;
+}
+:root body[data-theme="console-contrast"] .strip .name { font-size: 16px; }
+:root body[data-theme="console-contrast"] .strip .readout { font-size: 21px; }
+:root body[data-theme="console-contrast"] .strip .well { box-shadow: 0 0 0 1px #fff; }
