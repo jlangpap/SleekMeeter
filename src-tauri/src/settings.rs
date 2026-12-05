@@ -373,7 +373,7 @@ pub fn theme(s: &Value) -> String {
         | Some("titanium") | Some("afterburner") | Some("opal") | Some("onyx")
         | Some("afterhours") | Some("caldera") | Some("blueprint") | Some("letterpress")
         | Some("eventhorizon") | Some("lunar") | Some("observatory") | Some("mission")
-        | Some("sumi") | Some("console") => "graphite".into(),
+        | Some("sumi") => "graphite".into(),
         Some("hyrule") => "overclock".into(),
         Some("hadal") => "glass".into(),
         Some("sticker") => "block".into(),
@@ -456,7 +456,8 @@ mod tests {
         assert_eq!(t("darkroom"), "riso");
         assert_eq!(t("hyrule"), "overclock");
         assert_eq!(t("sumi"), "graphite");
-        assert_eq!(t("console"), "graphite");
+        // Console is back (restored from 0.21.3), so it is kept as it is.
+        assert_eq!(t("console"), "console");
         assert_eq!(theme(&serde_json::json!({})), "graphite");
         assert_eq!(t("halo"), "halo");
         assert_eq!(t("abyss"), "abyss");

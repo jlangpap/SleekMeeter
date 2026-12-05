@@ -40,6 +40,7 @@ fn swap_pair(target: &str) -> Result<(&str, &str), String> {
 /// The themes a command can pick, in the order of Settings → Appearance (15-start.js THEMES).
 pub const THEMES: &[(&str, &str)] = &[
     ("graphite", "Graphite"),
+    ("console", "Console"),
     ("oled", "OLED black"),
     ("halo", "Halo"),
     ("abyss", "Abyss"),
