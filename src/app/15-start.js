@@ -11,6 +11,17 @@ const THEMES = [
   // Dark first: the default desk, then deeper and more atmospheric, then retro; light and playful last.
   ["graphite", "Graphite", "Calm modern charcoal: hairline cards, tinted icons, soft keys and pill faders"],
   ["console", "Console", "The original dark hardware desk under a warm amber lamp, with metal fader caps"],
+  // Console variations: the same desk and metal fader caps in other colours (themes.css, "Console family").
+  ["console-white", "Console Studio White", "A daylight studio desk: pale modules, amber and blue keys"],
+  ["console-midnight", "Console Midnight Blue", "A broadcast desk in a dark control room: navy modules, ice-white and cyan keys"],
+  ["console-vintage", "Console Vintage", "A 1970s analog desk: walnut cheeks, tungsten lamp, orange and cream keys"],
+  ["console-redroom", "Console Red Room", "A live-sound desk under red work lights, with an amber Mute"],
+  ["console-gold", "Console Brushed Gold", "A luxury hi-fi desk with gold hairlines and champagne keys"],
+  ["console-forest", "Console Forest", "A calm green desk for late nights: moss lamp, green and teal keys"],
+  ["console-uv", "Console Ultraviolet", "A club desk under blacklight: magenta and violet keys"],
+  ["console-stealth", "Console Stealth", "Everything dimmed for gaming and streaming at night: no lamp, no glow"],
+  ["console-copper", "Console Copper", "An industrial gunmetal desk with copper and verdigris keys"],
+  ["console-contrast", "Console High Contrast", "Pure black with white outlines and the brightest keys, for maximum readability"],
   ["oled", "OLED black", "Pure black with hairline outlines, and meters and faders lit in each channel’s colour"],
   ["halo", "Halo", "An eclipse ring over near-black, smoked-glass cards and fader caps that are rings of light"],
   ["abyss", "Abyss", "The deep sea at night: bioluminescent rims, plankton meters and glowing lure faders"],
@@ -66,7 +77,24 @@ const markBars = (f1, f2, f3, track, rx = 1.1, x = [6, 11, 16], top = 5, h = 14)
   return x.map((xx, k) => (track ? '<rect x="' + xx + '" y="' + top + '" width="2.2" height="' + h + '" rx="' + rx + '" fill="' + track + '"/>' : "")
     + '<rect x="' + xx + '" y="' + (top + h - fills[k][1]) + '" width="2.2" height="' + fills[k][1] + '" rx="' + rx + '" fill="' + fills[k][0] + '"/>').join("");
 };
-const BASE_MARK = '<rect x="1" y="1" width="22" height="22" rx="6" fill="var(--panel-hi)"/>' + markBars("var(--amber)", "var(--amber)", "var(--cyan)", "var(--track)");
+// The Console variations' logos: Console's tile in each variation's module colours and key lights.
+function consoleMarks() {
+  const v = {
+    white: ["#ffffff", "#dcdce4", "#e39a12", "#2f8fe6", "#c9c9d2", "#0000002a"],
+    midnight: ["#2a3450", "#111522", "#e6eefb", "#46c6ec", "#04060b", "#ffffff24"],
+    vintage: ["#4a4038", "#221d18", "#ff9a3c", "#e5d3ac", "#0b0806", "#ffe9c430"],
+    redroom: ["#3a2d31", "#141012", "#ff5a5a", "#f2f2f5", "#050304", "#ffffff24"],
+    gold: ["#3a362e", "#171613", "#e8c27a", "#fff4dc", "#060504", "#e8c27a80"],
+    forest: ["#33403a", "#141a15", "#4fdc86", "#3fd0c0", "#040605", "#ffffff24"],
+    uv: ["#3a2d52", "#15101f", "#e45cff", "#8f7bff", "#05030a", "#ffffff24"],
+    stealth: ["#1e1e22", "#0e0e10", "#a88a4d", "#4d8696", "#030304", "#ffffff12"],
+    copper: ["#3a4049", "#191c20", "#d9824a", "#4fbfa8", "#050607", "#ffffff24"],
+    contrast: ["#000", "#000", "#ffd400", "#00e5ff", "#000", "#ffffff"],
+  };
+  return Object.fromEntries(Object.entries(v).map(([k, [top, bot, a, b, track, edge]]) => ["console-" + k,
+    '<defs><linearGradient id="bm-c' + k + '" x2="0" y2="1"><stop stop-color="' + top + '"/><stop offset="1" stop-color="' + bot + '"/></linearGradient></defs><rect x="1" y="1" width="22" height="22" rx="6" fill="url(#bm-c' + k + ')" stroke="' + edge + '"/>' + markBars(a, a, b, track)]));
+}
+const BASE_MARK ='<rect x="1" y="1" width="22" height="22" rx="6" fill="var(--panel-hi)"/>' + markBars("var(--amber)", "var(--amber)", "var(--cyan)", "var(--track)");
 const THEME_LOGOS = {
   oled: '<rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="#000" stroke="#2c2c33"/>' + markBars("#ffb000", "#ffb000", "#00d5ff", "#111116"),
   aero: '<defs><linearGradient id="bm-ae" x2="0" y2="1"><stop stop-color="#8fdcff"/><stop offset="1" stop-color="#1590d6"/></linearGradient></defs><rect x="1" y="1" width="22" height="22" rx="7" fill="url(#bm-ae)" stroke="#0d6fb0" stroke-width=".6"/>' + markBars("#fff", "#fff", "#c9f7c1", "#ffffff40") + '<path d="M1.5 8a6.5 6.5 0 0 1 6.5-6.5h8A6.5 6.5 0 0 1 22.5 8v2H1.5z" fill="#fff" fill-opacity=".35"/>',
@@ -81,6 +109,7 @@ const THEME_LOGOS = {
   bubblegum: '<defs><linearGradient id="bm-bg" x2="0" y2="1"><stop stop-color="#ff9ed2"/><stop offset="1" stop-color="#ff3d9a"/></linearGradient></defs><path d="M12 22C4 16.5 1 12.5 1 8.3 1 4.8 3.6 2.4 6.7 2.4c2.1 0 3.9 1.1 5.3 2.9 1.4-1.8 3.2-2.9 5.3-2.9 3.1 0 5.7 2.4 5.7 5.9 0 4.2-3 8.2-11 13.7z" fill="url(#bm-bg)"/><ellipse cx="6.5" cy="6.4" rx="2.4" ry="1.4" fill="#ffffffaa" transform="rotate(-25 6.5 6.4)"/>' + markBars("#fff", "#fff", "#e9dcff", "#ffffff40", 1.1, [7.4, 11, 14.6], 7.5, 10),
   graphite: '<rect x="1" y="1" width="22" height="22" rx="7" fill="#1d1e23" stroke="#ffffff24" stroke-width=".8"/>' + markBars("#7b93ff", "#7b93ff", "#3ddc97", "#2c2d34"),
   console: '<defs><linearGradient id="bm-cm" x2="0" y2="1"><stop stop-color="#45454f"/><stop offset="1" stop-color="#1b1b21"/></linearGradient></defs><rect x="1" y="1" width="22" height="22" rx="6" fill="url(#bm-cm)" stroke="#ffffff24"/>' + markBars("#f2b443", "#f2b443", "#46c6ec", "#0a0a0d"),
+  ...consoleMarks(),
   halo: '<defs><linearGradient id="bm-ha" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8b6cff"/><stop offset=".55" stop-color="#2fa6ff"/><stop offset="1" stop-color="#ff4fd8"/></linearGradient></defs><rect x="1" y="1" width="22" height="22" rx="7" fill="url(#bm-ha)"/><rect x="1.6" y="1.6" width="20.8" height="20.8" rx="6.4" fill="none" stroke="#ffffff70" stroke-width=".6"/>' + markBars("#fff", "#fff", "#fff", "#ffffff40"),
   abyss: '<defs><radialGradient id="bm-ab" cx=".5" cy=".1" r="1"><stop stop-color="#0f4a66"/><stop offset=".6" stop-color="#06182a"/><stop offset="1" stop-color="#020812"/></radialGradient></defs><rect x="1" y="1" width="22" height="22" rx="7" fill="url(#bm-ab)" stroke="#3ff2d666" stroke-width=".6"/>' + markBars("#3ff2d6", "#3ff2d6", "#7fb8ff", "#7fe9ff1f") + '<circle cx="18.6" cy="4.4" r=".8" fill="#e6fffb" opacity=".8"/><circle cx="4.8" cy="7.2" r=".5" fill="#e6fffb" opacity=".5"/>',
   nordic: '<defs><radialGradient id="bm-no" cx=".5" cy="0" r="1.1"><stop stop-color="#71807a"/><stop offset="1" stop-color="#4b5853"/></radialGradient></defs><rect x="1" y="1" width="22" height="22" rx="7" fill="url(#bm-no)"/>' + markBars("#f5f2ec", "#f5f2ec", "#d9774b", "#0000003a"),

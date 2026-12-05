@@ -158,7 +158,7 @@ function renderKey(c,e) {
   }
 }
 // Themes a key can switch to, with the colour each key shows (the site's swatches).
-const THEMES=[['graphite','Graphite','#3fe0ff'],['console','Console','#f2b443'],['oled','OLED black','#9a9ba3'],['halo','Halo','#b6a8ff'],['abyss','Abyss','#3ff2d6'],['glass','Glass','#b18bff'],['overclock','Overclock','#00e5ff'],['neon','Neon','#ec48be'],['terminal','Terminal','#76d48e'],['arcade','Arcade','#b271f3'],['block','Block','#ffe358'],['transit','Transit','#4aa3e8'],['nordic','Nordic','#9fb0a9'],['aero','Aero','#1aa7e8'],['riso','Riso','#ff48b0'],['bubblegum','Bubblegum','#f1a4c9']];
+const THEMES=[['graphite','Graphite','#3fe0ff'],['console','Console','#f2b443'],['console-white','Console Studio White','#e39a12'],['console-midnight','Console Midnight Blue','#9cc1ff'],['console-vintage','Console Vintage','#ff9a3c'],['console-redroom','Console Red Room','#ff5a5a'],['console-gold','Console Brushed Gold','#e8c27a'],['console-forest','Console Forest','#4fdc86'],['console-uv','Console Ultraviolet','#e45cff'],['console-stealth','Console Stealth','#a88a4d'],['console-copper','Console Copper','#d9824a'],['console-contrast','Console High Contrast','#ffd400'],['oled','OLED black','#9a9ba3'],['halo','Halo','#b6a8ff'],['abyss','Abyss','#3ff2d6'],['glass','Glass','#b18bff'],['overclock','Overclock','#00e5ff'],['neon','Neon','#ec48be'],['terminal','Terminal','#76d48e'],['arcade','Arcade','#b271f3'],['block','Block','#ffe358'],['transit','Transit','#4aa3e8'],['nordic','Nordic','#9fb0a9'],['aero','Aero','#1aa7e8'],['riso','Riso','#ff48b0'],['bubblegum','Bubblegum','#f1a4c9']];
 const GOLIVE_SHOWN_MS=120000;
 // Talk-over ducking dial: how far other audio goes down, and whether ducking is on.
 function renderDuckDial(c,e) {
