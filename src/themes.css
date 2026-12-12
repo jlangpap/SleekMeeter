@@ -3207,3 +3207,160 @@ body.dlg-open :not(dialog, dialog *), body.dlg-open :not(dialog, dialog *)::befo
 }
 /* On the light hybrids the metal caps cast a softer shadow. */
 :root body:is([data-theme="console-aero"], [data-theme="console-riso"]) .fader .thumb { box-shadow: 0 4px 8px #0000004d, inset 0 1px 0 #fff, 0 0 0 1px #0000002a; }
+
+/* ---------------------------------------------------------------- Light Console hybrids
+ * Console's keys, metal fader caps and LED meters on light, daytime surfaces. The shared block
+ * sets what every light hybrid has in common (white keys, pale meters, softer glow); each skin
+ * then sets its own room, modules and inks. */
+:is([data-theme="console-frost"], [data-theme="console-pearl"], [data-theme="console-lagoon"], [data-theme="console-daylight"], [data-theme="console-arctic"], [data-theme="console-paper"], [data-theme="console-sakura"], [data-theme="console-bubblegum"], [data-theme="console-block"], [data-theme="console-transit"]),
+:root body:is([data-theme="console-frost"], [data-theme="console-pearl"], [data-theme="console-lagoon"], [data-theme="console-daylight"], [data-theme="console-arctic"], [data-theme="console-paper"], [data-theme="console-sakura"], [data-theme="console-bubblegum"], [data-theme="console-block"], [data-theme="console-transit"]) {
+  --bay-shadow: inset 0 1px 3px #0000001a; --bay-edge: #ffffff;
+  --mod-edge: #ffffff; --mod-shadow: 0 4px 12px #0000001f;
+  --key: #ffffff; --key-hi: #ffffff; --key-edge: #0000001a;
+  --field: #ffffff; --rail: #d6d6dd; --switch: #cfcfd7;
+  --amber: #d88c0a; --cyan: #2f8fe6; --red: #d93a3a; --solo: #7a5cf0; --on-ink: #2a1700; --focus: #2f8fe6;
+  --led-g: #1fae55; --led-y: #e0a800; --led-r: #e0403a;
+  --glow: .3;
+  --c-slate: #6f6e7a; --c-amber: #d88c0a; --c-coral: #e06a3a; --c-rose: #e0457f;
+  --c-violet: #7a5cf0; --c-blue: #2f6fe6; --c-cyan: #1a9fc9; --c-green: #1f9e57;
+  --pop-shadow: 0 0 0 1px #00000012, 0 20px 50px #00000026; --warning-ink: #8a4b00;
+  color-scheme: light;
+  --cn-brush: transparent; --cn-scene-accent: none;
+  --cn-key-a: #ffffff; --cn-key-shadow: 0 1px 0 #00000026, inset 0 1px 0 #ffffff, 0 0 0 1px #0000001a;
+  --cn-m-hi: #ff8a8a; --cn-m-lo: #e5484d; --cn-m-ink: #2a0505;
+  --cn-glow: 8px; --cn-key-lit: #ffffff;
+}
+/* On light rooms the metal caps cast a softer shadow. */
+:root body:is([data-theme="console-frost"], [data-theme="console-pearl"], [data-theme="console-lagoon"], [data-theme="console-daylight"], [data-theme="console-arctic"], [data-theme="console-paper"], [data-theme="console-sakura"], [data-theme="console-bubblegum"], [data-theme="console-block"], [data-theme="console-transit"]) .fader .thumb { box-shadow: 0 4px 8px #0000004d, inset 0 1px 0 #fff, 0 0 0 1px #0000002a; }
+
+/* Frost Glass Console: frosted white panes over soft pastel light. */
+[data-theme="console-frost"], :root body[data-theme="console-frost"] {
+  --bg: #f4f2fb; --bay: #ffffff66; --mod-a: #ffffffb3; --mod-b: #ffffff66;
+  --key-ink: #4a4580; --well: #5a4fa01f; --flyout: #fbfaff; --line: #d9d4ef; --track: #5a4fa01f; --panel-hi: #ffffff;
+  --ink: #2a2450; --ink-2: #47417a; --muted: #6c66a0;
+  --led-g-off: #5a4fa01a; --led-y-off: #5a4fa01a; --led-r-off: #5a4fa01a; --scroll: #d0cae8; --scroll-hi: #b8b0dc;
+  --cn-desk: #f4f2fb; --cn-lamp: #d6ccff;
+  --cn-scene: radial-gradient(ellipse at 12% 10%, #b8f3ffcc, transparent 50%), radial-gradient(ellipse at 90% 22%, #ffc6eccc, transparent 50%), radial-gradient(ellipse at 50% 115%, #d6ccffdd, transparent 60%), #f4f2fb;
+  --cn-strip-bg: radial-gradient(135% 48% at 12% -14%, #ffffff, transparent 75%), linear-gradient(145deg, #ffffffb3, #ffffff66);
+  --cn-strip-radius: 18px; --cn-strip-shadow: inset 0 0 0 1.5px #ffffff, 0 10px 24px #6a5aa833;
+  --cn-key-b: #efedf8;
+}
+
+/* Pearl Halo Console: a pale eclipse ring on pearl white. */
+[data-theme="console-pearl"], :root body[data-theme="console-pearl"] {
+  --bg: #f7f6fb; --bay: #efeef6; --mod-a: #ffffff; --mod-b: #f1f0f7;
+  --key-ink: #4c4970; --well: #25233a17; --flyout: #ffffff; --line: #dedcec; --track: #25233a17; --panel-hi: #ffffff;
+  --ink: #25233a; --ink-2: #45425f; --muted: #77749a; --focus: #8a7cff;
+  --led-g-off: #25233a12; --led-y-off: #25233a12; --led-r-off: #25233a12; --scroll: #d6d4e6; --scroll-hi: #bebbd6;
+  --cn-desk: #f7f6fb; --cn-lamp: #b6a8ff;
+  --cn-scene: radial-gradient(circle at 50% -40%, transparent 36%, #b6a8ff55 39%, #7ccfff33 44%, transparent 50%), #f7f6fb;
+  --cn-strip-bg: linear-gradient(180deg, #ffffff, #f1f0f7);
+  --cn-strip-radius: 16px; --cn-strip-shadow: inset 0 0 0 1px #b6a8ff66, 0 0 18px #b6a8ff33, 0 8px 18px #2a245014;
+  --cn-key-b: #ecebf4;
+}
+
+/* Lagoon Console: shallow tropical water with aqua glass rims. */
+[data-theme="console-lagoon"], :root body[data-theme="console-lagoon"] {
+  --bg: #d8f6f5; --bay: #ffffff66; --mod-a: #ffffffd9; --mod-b: #e6faf8cc;
+  --key-ink: #1f6a6a; --well: #0a5a5a1c; --flyout: #f6fefd; --line: #b4e6e1; --track: #0a5a5a1c; --panel-hi: #ffffff;
+  --ink: #0b4a4c; --ink-2: #1f6466; --muted: #4a8a8a; --focus: #1fb5a6;
+  --led-g-off: #0a5a5a14; --led-y-off: #0a5a5a14; --led-r-off: #0a5a5a14; --scroll: #a8dcd8; --scroll-hi: #84cbc6;
+  --cn-desk: #d8f6f5; --cn-lamp: #ffffff;
+  --cn-scene: radial-gradient(ellipse at 50% -10%, #ffffffcc, transparent 60%), radial-gradient(ellipse at 30% 115%, #7fe6dccc, transparent 60%), linear-gradient(#bff1f2, #e9fbfa);
+  --cn-strip-bg: linear-gradient(180deg, #ffffffd9, #e6faf8cc);
+  --cn-strip-radius: 16px; --cn-strip-shadow: inset 0 0 0 1px #3fcfbf99, 0 0 14px #3fcfbf33, 0 8px 18px #0a5a5a1f;
+  --cn-key-b: #e3f6f4;
+}
+
+/* Daylight Neon Console: pastel neon tubes on white tiles. */
+[data-theme="console-daylight"], :root body[data-theme="console-daylight"] {
+  --bg: #fbfaff; --bay: #f3f0fa; --mod-a: #ffffff; --mod-b: #ffffff;
+  --key-ink: #5a4680; --well: #3a24501a; --flyout: #ffffff; --line: #e6e2ee; --track: #3a24501a; --panel-hi: #ffffff;
+  --ink: #3a2450; --ink-2: #57407a; --muted: #8a76a8; --focus: #ff5fb0;
+  --led-g-off: #3a245012; --led-y-off: #3a245012; --led-r-off: #3a245012; --scroll: #ddd6ea; --scroll-hi: #c7bcdc;
+  --cn-desk: #fbfaff; --cn-lamp: #ff5fb0;
+  --cn-scene: repeating-linear-gradient(0deg, #e6e2ee 0 1px, transparent 1px 22px), repeating-linear-gradient(90deg, #e6e2ee 0 1px, transparent 1px 22px), #fbfaff;
+  --cn-strip-bg: #ffffff;
+  --cn-strip-radius: 12px; --cn-strip-shadow: 0 0 0 2px #ff5fb0, 0 0 12px #ff5fb066;
+  --cn-key-b: #f1edf7;
+}
+
+/* Arctic Overclock Console: white ceramic plates with a cyan light pipe. */
+[data-theme="console-arctic"], :root body[data-theme="console-arctic"] {
+  --bg: #eef1f5; --bay: #e4e8ee; --mod-a: #ffffff; --mod-b: #f2f4f8;
+  --key-ink: #3c465a; --well: #1d24331a; --flyout: #fbfcfd; --line: #d4dae4; --track: #1d24331a; --panel-hi: #ffffff;
+  --ink: #1d2433; --ink-2: #3a4356; --muted: #6b7487; --focus: #00b5d6;
+  --led-g-off: #1d243312; --led-y-off: #1d243312; --led-r-off: #1d243312; --scroll: #cfd5df; --scroll-hi: #b6bfcc;
+  --cn-desk: #eef1f5; --cn-lamp: #00c8e8;
+  --cn-scene: radial-gradient(ellipse at 18% -10%, #7b5cff22, transparent 55%), radial-gradient(ellipse at 100% 110%, #00c8e82a, transparent 55%), #eef1f5;
+  --cn-strip-bg: repeating-linear-gradient(45deg, #ffffff 0 3px, #f2f4f8 3px 6px);
+  --cn-strip-radius: 6px; --cn-strip-shadow: inset 3px 0 0 #00c8e8, inset 0 0 0 1px #d4dae4, -2px 0 10px #00c8e833, 0 6px 14px #1d24331a;
+  --cn-key-b: #e9edf3;
+}
+
+/* Paper Console: pure white with hairline modules topped in each channel's colour. */
+[data-theme="console-paper"], :root body[data-theme="console-paper"] {
+  --bg: #ffffff; --bay: #ffffff; --mod-a: #ffffff; --mod-b: #ffffff; --mod-edge: #d8d8de; --mod-shadow: none;
+  --key-ink: #44444c; --well: #11111414; --flyout: #ffffff; --line: #e2e2e6; --track: #11111414; --panel-hi: #f7f7f8;
+  --ink: #111114; --ink-2: #3a3a42; --muted: #77777f;
+  --led-g-off: #1111140e; --led-y-off: #1111140e; --led-r-off: #1111140e; --scroll: #d8d8de; --scroll-hi: #c0c0c8;
+  --cn-desk: #ffffff; --cn-lamp: transparent;
+  --cn-scene: #ffffff;
+  --cn-strip-bg: #ffffff; --cn-strip-shadow: inset 0 0 0 1px #d8d8de;
+  --cn-key-b: #f4f4f6;
+}
+:root body[data-theme="console-paper"] .strip { box-shadow: inset 0 0 0 1px #d8d8de, inset 0 3px 0 var(--acc); }
+
+/* Sakura Console: washi paper modules under cherry blossom. */
+[data-theme="console-sakura"], :root body[data-theme="console-sakura"] {
+  --bg: #fbf3ef; --bay: #f6e9e3; --mod-a: #fffaf6; --mod-b: #f7ede6;
+  --key-ink: #7a4a55; --well: #7a3a4a17; --flyout: #fffaf7; --line: #ecd6d2; --track: #7a3a4a17; --panel-hi: #ffffff;
+  --ink: #4a2530; --ink-2: #6a3f4a; --muted: #9a6f78; --focus: #e0708e;
+  --led-g-off: #7a3a4a10; --led-y-off: #7a3a4a10; --led-r-off: #7a3a4a10; --scroll: #e6cfcb; --scroll-hi: #d6b6b1;
+  --cn-desk: #fbf3ef; --cn-lamp: #ffc9dc;
+  --cn-scene: radial-gradient(circle at 15% 20%, #ffc9dccc 0 3%, transparent 3.5%), radial-gradient(circle at 85% 12%, #ffd6e4cc 0 2.5%, transparent 3%), radial-gradient(circle at 70% 88%, #ffc2d6aa 0 3%, transparent 3.5%), radial-gradient(circle at 35% 70%, #ffd6e499 0 2%, transparent 2.5%), radial-gradient(ellipse 80% 50% at 50% -10%, #ffe3ec, transparent 70%), #fbf3ef;
+  --cn-strip-bg: linear-gradient(180deg, #fffaf6, #f7ede6);
+  --cn-strip-radius: 10px; --cn-strip-shadow: inset 0 0 0 1px #e8c9c9, 0 6px 14px #7a3a4a1a;
+  --cn-key-b: #f6ebe6;
+}
+
+/* Bubblegum Console: candy-pink pillowy modules on a pastel sky. */
+[data-theme="console-bubblegum"], :root body[data-theme="console-bubblegum"] {
+  --bg: #ffd6ea; --bay: #ffe6f2; --mod-a: #ffffff; --mod-b: #ffeef6;
+  --key-ink: #a03c74; --well: #c0407a1a; --flyout: #fff6fa; --line: #f5bcd8; --track: #c0407a1a; --panel-hi: #ffffff;
+  --ink: #6a1f48; --ink-2: #8a3462; --muted: #b0628c; --focus: #e0459a;
+  --led-g-off: #c0407a12; --led-y-off: #c0407a12; --led-r-off: #c0407a12; --scroll: #f5bcd8; --scroll-hi: #ec9cc4;
+  --cn-desk: #ffd6ea; --cn-lamp: #ffffff;
+  --cn-scene: radial-gradient(circle at 10% 10%, #ffffff88, transparent 30%), radial-gradient(circle at 90% 80%, #ffb8dc, transparent 40%), #ffd6ea;
+  --cn-strip-bg: linear-gradient(180deg, #ffffff, #ffeef6);
+  --cn-strip-radius: 22px; --cn-strip-shadow: 0 6px 0 #f59ac6, 0 10px 18px #c0407a33;
+  --cn-key-b: #ffe6f2;
+}
+
+/* Block Console: chunky toy-brick panels on sunny yellow. */
+[data-theme="console-block"], :root body[data-theme="console-block"] {
+  --bg: #ffe24a; --bay: #ffe866; --mod-a: #ffffff; --mod-b: #ffffff; --mod-edge: #1a1a1a;
+  --key-edge: #1a1a1a; --key-ink: #1a1a1a; --well: #1a1a1a17; --flyout: #ffffff; --line: #1a1a1a; --track: #1a1a1a17; --panel-hi: #fff7c8;
+  --ink: #1a1a1a; --ink-2: #333333; --muted: #555555; --focus: #1a1a1a; --amber: #b8430a; --on-ink: #ffffff;
+  --led-g-off: #1a1a1a10; --led-y-off: #1a1a1a10; --led-r-off: #1a1a1a10; --scroll: #1a1a1a55; --scroll-hi: #1a1a1a88;
+  --pop-shadow: 6px 6px 0 #1a1a1a, 0 0 0 3px #1a1a1a;
+  --cn-desk: #ffe24a; --cn-lamp: #ffffff;
+  --cn-scene: radial-gradient(#0000001a 1.2px, transparent 1.5px) 0 0 / 10px 10px, #ffe24a;
+  --cn-strip-bg: #ffffff;
+  --cn-strip-radius: 8px; --cn-strip-shadow: inset 0 0 0 3px #1a1a1a, 5px 5px 0 #1a1a1a;
+  --cn-key-b: #f2f2f2; --cn-key-shadow: 0 0 0 1.5px #1a1a1a, 0 2px 0 #1a1a1a;
+}
+
+/* Transit Console: station-signage white with a coloured route stripe. */
+[data-theme="console-transit"], :root body[data-theme="console-transit"] {
+  --bg: #e9ecef; --bay: #dfe3e7; --mod-a: #ffffff; --mod-b: #ffffff;
+  --key-ink: #2b3b4a; --well: #13202c14; --flyout: #ffffff; --line: #c9ced4; --track: #13202c14; --panel-hi: #ffffff;
+  --ink: #13202c; --ink-2: #33414e; --muted: #5b6875; --focus: #0a6ebd;
+  --led-g-off: #13202c0e; --led-y-off: #13202c0e; --led-r-off: #13202c0e; --scroll: #c9ced4; --scroll-hi: #aeb5bd;
+  --cn-desk: #e9ecef; --cn-lamp: #ffffff;
+  --cn-scene: linear-gradient(180deg, #ffffff99, transparent 45%), #e9ecef;
+  --cn-strip-bg: #ffffff;
+  --cn-strip-radius: 4px; --cn-strip-shadow: inset 0 4px 0 #0a6ebd, 0 0 0 1px #c9ced4, 0 6px 12px #1a26331a;
+  --cn-key-b: #eef1f4;
+  --cn-name-font: "Segoe UI", system-ui, sans-serif;
+}
