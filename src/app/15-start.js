@@ -71,9 +71,57 @@ const RETIRED = {
   peach: "bubblegum", greenhouse: "nordic", cassette: "nordic", groovy: "nordic",
   darkroom: "riso", watercolour: "riso",
 };
+// Light and dark partners: the sun/moon button in the top bar swaps a Console theme for its partner.
+// The partners missing from THEMES are here; the button reaches them, Settings shows their partner's card.
+const CONSOLE_EXTRA = [
+  ["console-midnight-light", "Console Midnight Blue Light", "The light version of Midnight Blue: a pale blue-grey broadcast desk"],
+  ["console-vintage-light", "Console Vintage Light", "The light version of Vintage: a cream desk with walnut cheeks"],
+  ["console-redroom-light", "Console Red Room Light", "The light version of Red Room: blush white with red keys and an amber Mute"],
+  ["console-gold-light", "Console Brushed Gold Light", "The light version of Brushed Gold: ivory and champagne with gold hairlines"],
+  ["console-forest-light", "Console Forest Light", "The light version of Forest: a pale sage desk with green keys"],
+  ["console-uv-light", "Console Ultraviolet Light", "The light version of Ultraviolet: lavender with magenta and violet keys"],
+  ["console-stealth-light", "Console Stealth Light", "The light version of Stealth: matte light grey with muted keys and no glow"],
+  ["console-copper-light", "Console Copper Light", "The light version of Copper: pale steel with copper keys"],
+  ["console-contrast-light", "Console High Contrast Light", "The light version of High Contrast: white with black outlines and the brightest keys"],
+  ["console-terminal-light", "Terminal Console Light", "The light version of Terminal Console: dark green type on pale green paper"],
+  ["console-nordic-dark", "Nordic Console Dark", "The dark version of Nordic Console: sage felt in a walnut-dark room"],
+  ["console-aero-dark", "Aero Console Dark", "The dark version of Aero Console: deep-blue glass under a night sky"],
+  ["console-riso-dark", "Riso Console Dark", "The dark version of Riso Console: navy paper with cream ink and a pink shadow"],
+  ["console-sakura-dark", "Sakura Console Dark", "The dark version of Sakura Console: a dusky plum night with falling petals"],
+  ["console-bubblegum-dark", "Bubblegum Console Dark", "The dark version of Bubblegum Console: deep berry with pink pillow modules"],
+  ["console-block-dark", "Block Console Dark", "The dark version of Block Console: charcoal bricks with yellow outlines"],
+  ["console-transit-dark", "Transit Console Dark", "The dark version of Transit Console: a night station with a route stripe"],
+];
+const CONSOLE_PAIRS = Object.fromEntries([
+  ["console", "console-white"],
+  ["console-glass", "console-frost"],
+  ["console-halo", "console-pearl"],
+  ["console-abyss", "console-lagoon"],
+  ["console-neon", "console-daylight"],
+  ["console-overclock", "console-arctic"],
+  ["console-oled", "console-paper"],
+  ["console-midnight", "console-midnight-light"],
+  ["console-vintage", "console-vintage-light"],
+  ["console-redroom", "console-redroom-light"],
+  ["console-gold", "console-gold-light"],
+  ["console-forest", "console-forest-light"],
+  ["console-uv", "console-uv-light"],
+  ["console-stealth", "console-stealth-light"],
+  ["console-copper", "console-copper-light"],
+  ["console-contrast", "console-contrast-light"],
+  ["console-terminal", "console-terminal-light"],
+  ["console-nordic", "console-nordic-dark"],
+  ["console-aero", "console-aero-dark"],
+  ["console-riso", "console-riso-dark"],
+  ["console-sakura", "console-sakura-dark"],
+  ["console-bubblegum", "console-bubblegum-dark"],
+  ["console-block", "console-block-dark"],
+  ["console-transit", "console-transit-dark"],
+].flatMap(([d, l]) => [[d, l], [l, d]]));
+const CONSOLE_LIGHT = new Set(["console-white", "console-frost", "console-pearl", "console-lagoon", "console-daylight", "console-arctic", "console-paper", "console-midnight-light", "console-vintage-light", "console-redroom-light", "console-gold-light", "console-forest-light", "console-uv-light", "console-stealth-light", "console-copper-light", "console-contrast-light", "console-terminal-light", "console-nordic", "console-aero", "console-riso", "console-sakura", "console-bubblegum", "console-block", "console-transit"]);
 const currentTheme = () => {
   const t = RETIRED[settings.theme] || settings.theme;
-  return THEMES.some((x) => x[0] === t) ? t : settings.oled ? "oled" : "graphite";
+  return THEMES.some((x) => x[0] === t) || CONSOLE_EXTRA.some((x) => x[0] === t) ? t : settings.oled ? "oled" : "graphite";
 };
 let autoTheme = "";
 // Theme effects are opt-in: performance comes first, so motion is off until it is chosen.
@@ -189,11 +237,30 @@ function applyTheme() {
   document.body.dataset.themeMotion = themeMotion();
   paintBrandMark(document.body.dataset.theme);
   fillThemeFx(document.body.dataset.theme);
+  paintLightBtn();
   // Fonts and spacing change with the theme, so strips must be re-sized to their names.
   lastSizes = "";
   requestAnimationFrame(() => sizeToNames());
   document.fonts.ready.then(() => requestAnimationFrame(fitNames));
 }
+// Logos for the partners: the same mark as the theme they pair with.
+for (const [id] of CONSOLE_EXTRA) if (!THEME_LOGOS[id]) THEME_LOGOS[id] = THEME_LOGOS[CONSOLE_PAIRS[id]];
+
+// The sun/moon button: shown on Console themes, it swaps to the partner and saves it like a picked theme.
+function paintLightBtn() {
+  const b = $("#lightBtn"); if (!b) return;
+  const t = document.body.dataset.theme, partner = CONSOLE_PAIRS[t];
+  b.hidden = !partner;
+  if (!partner) return;
+  const light = CONSOLE_LIGHT.has(t), label = light ? "Switch to the dark version" : "Switch to the light version";
+  b.dataset.light = String(light); b.title = label; b.setAttribute("aria-label", label);
+}
+$("#lightBtn")?.addEventListener("click", () => {
+  const partner = CONSOLE_PAIRS[document.body.dataset.theme];
+  if (!partner) return;
+  settings.theme = partner; settings.oled = false;
+  applyTheme(); renderThemes(); saveSettings();
+});
 function renderThemes() {
   $("#themeMotion").value = themeMotion();
   const grid = $("#themePicker");
@@ -218,7 +285,7 @@ function renderThemes() {
       grid.appendChild(b);
     }
   }
-  const cur = currentTheme();
+  const cur0 = currentTheme(), cur = THEMES.some((x) => x[0] === cur0) ? cur0 : CONSOLE_PAIRS[cur0] || cur0;
   const cards = [...grid.querySelectorAll(".theme-card")];
   cards.forEach((b) => b.setAttribute("aria-checked", String(b.dataset.theme === cur)));
   // Closed: show three (the one in use plus the first others); the button shows the rest.
