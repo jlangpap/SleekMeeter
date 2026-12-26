@@ -7046,3 +7046,14 @@ body:is([data-theme="light-abyss"], [data-theme="light-snowfall"], [data-theme="
 :root body[data-theme="dark-block"][data-theme][data-theme] .meter .unlit { background: #ffffff14; }
 :root body:is([data-theme="dark-sakura"], [data-theme="dark-transit"])[data-theme][data-theme] .strip .bus-tag { color: var(--ink); }
 :root body[data-theme="clay-playdough"][data-theme][data-theme].is-panel #dockBtn[aria-pressed="true"] { background: #fff; color: #1f5fa8; }
+/* Hovering and pressing */
+:root body:is([data-theme="clay-midnight"], [data-theme="clay-stoneware"], [data-theme^="clay-"][data-theme$="-dark"])[data-theme][data-theme] .wc:not(.close):hover { background: #ffffff26; color: #fff; }
+:root body:is([data-theme="clay-midnight"], [data-theme="clay-stoneware"], [data-theme^="clay-"][data-theme$="-dark"])[data-theme][data-theme] .strip .readout:hover { background: #00000040; }
+:root body[data-theme^="clay-"][data-theme$="-dark"][data-theme][data-theme] .strip.muted .sub { color: #fff4e8; }
+:root body[data-theme="dark-aero"][data-theme][data-theme] .strip .readout:hover { background: #00000047; }
+:root body[data-theme="dark-clay"][data-theme][data-theme] :is(.strip, .mini-row) :is(.route, .tog):not([aria-pressed="true"]):hover { background: #0000005c; color: #fff; }
+:root body[data-theme="dark-block"][data-theme][data-theme] .tog[aria-pressed="true"]:not(.mute):hover { background: var(--amber); color: #111; }
+:root body[data-theme="light-arcade"][data-theme][data-theme] :is(.btn.primary, .update-btn):hover { background: #3a1c80; color: #fff; }
+:root body[data-theme="light-neon"][data-theme][data-theme] :is(.btn, .route, .tog, .keys, .wc, .menu button, .linkish):not([aria-pressed="true"], .primary, .update-btn, .close):hover { color: #0a4a63; }
+:root body[data-theme="light-neon"][data-theme][data-theme] .wc.close:hover { background: #b0123f; color: #fff; }
+:root body[data-theme="light-neon"][data-theme][data-theme] .dlg :is(.tog, .btn)[aria-pressed="true"]:not(.primary):hover { color: #0a4a63; }
