@@ -10,6 +10,38 @@
 const THEMES = [
   // Dark first: the default desk, then deeper and more atmospheric, then retro; light and playful last.
   ["graphite", "Graphite", "Calm modern charcoal: hairline cards, tinted icons, soft keys and pill faders"],
+  ["console", "Console", "The original dark hardware desk under a warm amber lamp, with metal fader caps"],
+  // Console variations: the same desk and metal fader caps in other colours (themes.css, "Console family").
+  ["console-white", "Console Studio White", "A daylight studio desk: pale modules, amber and blue keys"],
+  ["console-midnight", "Console Midnight Blue", "A broadcast desk in a dark control room: navy modules, ice-white and cyan keys"],
+  ["console-vintage", "Console Vintage", "A 1970s analog desk: walnut cheeks, tungsten lamp, orange and cream keys"],
+  ["console-redroom", "Console Red Room", "A live-sound desk under red work lights, with an amber Mute"],
+  ["console-gold", "Console Brushed Gold", "A luxury hi-fi desk with gold hairlines and champagne keys"],
+  ["console-forest", "Console Forest", "A calm green desk for late nights: moss lamp, green and teal keys"],
+  ["console-uv", "Console Ultraviolet", "A club desk under blacklight: magenta and violet keys"],
+  ["console-stealth", "Console Stealth", "Everything dimmed for gaming and streaming at night: no lamp, no glow"],
+  ["console-copper", "Console Copper", "An industrial gunmetal desk with copper and verdigris keys"],
+  ["console-contrast", "Console High Contrast", "Pure black with white outlines and the brightest keys, for maximum readability"],
+  ["console-glass", "Glass Console", "Clear glass panes with bright rims over spectrum light, with Console's lit keys and metal fader caps"],
+  ["console-halo", "Halo Console", "An eclipse ring over near-black with smoked-glass modules, Console's keys and metal fader caps"],
+  ["console-abyss", "Abyss Console", "Deep-sea glass with glowing teal rims, Console's keys and metal fader caps"],
+  ["console-neon", "Neon Console", "Pink neon tubes round each module on a dark brick wall, with Console's keys and metal fader caps"],
+  ["console-overclock", "Overclock Console", "Carbon fibre with a cyan light pipe, Console's keys and metal fader caps"],
+  ["console-oled", "OLED Console", "Pure black with hairline modules topped in each channel's colour, Console's keys and metal fader caps"],
+  ["console-nordic", "Nordic Console", "Sage wool felt modules in a linen room, with Console's keys and metal fader caps"],
+  ["console-aero", "Aero Console", "Glossy glass modules over a bright sky and green hills, with Console's keys and metal fader caps"],
+  ["console-terminal", "Terminal Console", "Green phosphor panels and scanlines, with Console's keys and metal fader caps"],
+  ["console-riso", "Riso Console", "Blue-ink zine cards on paper with an off-register pink shadow, Console's keys and metal fader caps"],
+  ["console-frost", "Frost Glass Console", "Frosted white glass panes over soft pastel light, with Console's lit keys and metal fader caps"],
+  ["console-pearl", "Pearl Halo Console", "A pale eclipse ring on pearl white, with Console's lit keys and metal fader caps"],
+  ["console-lagoon", "Lagoon Console", "Shallow tropical water with aqua glass rims, Console's lit keys and metal fader caps"],
+  ["console-daylight", "Daylight Neon Console", "Pastel neon tubes on white tiles, with Console's lit keys and metal fader caps"],
+  ["console-arctic", "Arctic Overclock Console", "White ceramic plates with a cyan light pipe, Console's lit keys and metal fader caps"],
+  ["console-paper", "Paper Console", "Pure white with hairline modules topped in each channel's colour, Console's lit keys and metal fader caps"],
+  ["console-sakura", "Sakura Console", "Washi paper modules under cherry blossom, with Console's lit keys and metal fader caps"],
+  ["console-bubblegum", "Bubblegum Console", "Candy-pink pillowy modules on a pastel sky, with Console's lit keys and metal fader caps"],
+  ["console-block", "Block Console", "Chunky toy-brick panels on sunny yellow, with Console's lit keys and metal fader caps"],
+  ["console-transit", "Transit Console", "Station-signage white with a coloured route stripe, Console's lit keys and metal fader caps"],
   ["oled", "OLED black", "Pure black with hairline outlines, and meters and faders lit in each channel’s colour"],
   ["holo", "Holo", "Holographic foil: pearl-black cards with a rainbow foil rim, a light sweep and pearl chrome faders"],
   ["abyss", "Abyss", "The deep sea at night: bioluminescent rims, plankton meters and glowing lure faders"],
@@ -42,16 +74,64 @@ const RETIRED = {
   observatory: "graphite", mission: "graphite", sumi: "graphite",
   hyrule: "glitch", hadal: "glass", sticker: "block",
   // Retired in 0.22: each moves to the closest theme that stays.
-  peach: "bubblegum", greenhouse: "nordic", cassette: "nordic", groovy: "nordic", console: "graphite",
+  peach: "bubblegum", greenhouse: "nordic", cassette: "nordic", groovy: "nordic",
   darkroom: "riso", watercolour: "riso",
   // Retired in 0.24: Holo took Halo's place; Overclock and Outrun were too close to Glitch and Neon.
   halo: "holo", overclock: "glitch", outrun: "neon",
 };
 // Said once, to anyone still on a theme retired in this version: [its name, where it went].
 const RETIRED_NOTICE = { halo: ["Halo", "Holo"], overclock: ["Overclock", "Glitch"], outrun: ["Outrun", "Neon"] };
+// Light and dark partners: the sun/moon button in the top bar swaps a Console theme for its partner.
+// The partners missing from THEMES are here; the button reaches them, Settings shows their partner's card.
+const CONSOLE_EXTRA = [
+  ["console-midnight-light", "Console Midnight Blue Light", "The light version of Midnight Blue: a pale blue-grey broadcast desk"],
+  ["console-vintage-light", "Console Vintage Light", "The light version of Vintage: a cream desk with walnut cheeks"],
+  ["console-redroom-light", "Console Red Room Light", "The light version of Red Room: blush white with red keys and an amber Mute"],
+  ["console-gold-light", "Console Brushed Gold Light", "The light version of Brushed Gold: ivory and champagne with gold hairlines"],
+  ["console-forest-light", "Console Forest Light", "The light version of Forest: a pale sage desk with green keys"],
+  ["console-uv-light", "Console Ultraviolet Light", "The light version of Ultraviolet: lavender with magenta and violet keys"],
+  ["console-stealth-light", "Console Stealth Light", "The light version of Stealth: matte light grey with muted keys and no glow"],
+  ["console-copper-light", "Console Copper Light", "The light version of Copper: pale steel with copper keys"],
+  ["console-contrast-light", "Console High Contrast Light", "The light version of High Contrast: white with black outlines and the brightest keys"],
+  ["console-terminal-light", "Terminal Console Light", "The light version of Terminal Console: dark green type on pale green paper"],
+  ["console-nordic-dark", "Nordic Console Dark", "The dark version of Nordic Console: sage felt in a walnut-dark room"],
+  ["console-aero-dark", "Aero Console Dark", "The dark version of Aero Console: deep-blue glass under a night sky"],
+  ["console-riso-dark", "Riso Console Dark", "The dark version of Riso Console: navy paper with cream ink and a pink shadow"],
+  ["console-sakura-dark", "Sakura Console Dark", "The dark version of Sakura Console: a dusky plum night with falling petals"],
+  ["console-bubblegum-dark", "Bubblegum Console Dark", "The dark version of Bubblegum Console: deep berry with pink pillow modules"],
+  ["console-block-dark", "Block Console Dark", "The dark version of Block Console: charcoal bricks with yellow outlines"],
+  ["console-transit-dark", "Transit Console Dark", "The dark version of Transit Console: a night station with a route stripe"],
+];
+const CONSOLE_PAIRS = Object.fromEntries([
+  ["console", "console-white"],
+  ["console-glass", "console-frost"],
+  ["console-halo", "console-pearl"],
+  ["console-abyss", "console-lagoon"],
+  ["console-neon", "console-daylight"],
+  ["console-overclock", "console-arctic"],
+  ["console-oled", "console-paper"],
+  ["console-midnight", "console-midnight-light"],
+  ["console-vintage", "console-vintage-light"],
+  ["console-redroom", "console-redroom-light"],
+  ["console-gold", "console-gold-light"],
+  ["console-forest", "console-forest-light"],
+  ["console-uv", "console-uv-light"],
+  ["console-stealth", "console-stealth-light"],
+  ["console-copper", "console-copper-light"],
+  ["console-contrast", "console-contrast-light"],
+  ["console-terminal", "console-terminal-light"],
+  ["console-nordic", "console-nordic-dark"],
+  ["console-aero", "console-aero-dark"],
+  ["console-riso", "console-riso-dark"],
+  ["console-sakura", "console-sakura-dark"],
+  ["console-bubblegum", "console-bubblegum-dark"],
+  ["console-block", "console-block-dark"],
+  ["console-transit", "console-transit-dark"],
+].flatMap(([d, l]) => [[d, l], [l, d]]));
+const CONSOLE_LIGHT = new Set(["console-white", "console-frost", "console-pearl", "console-lagoon", "console-daylight", "console-arctic", "console-paper", "console-midnight-light", "console-vintage-light", "console-redroom-light", "console-gold-light", "console-forest-light", "console-uv-light", "console-stealth-light", "console-copper-light", "console-contrast-light", "console-terminal-light", "console-nordic", "console-aero", "console-riso", "console-sakura", "console-bubblegum", "console-block", "console-transit"]);
 const currentTheme = () => {
   const t = RETIRED[settings.theme] || settings.theme;
-  return THEMES.some((x) => x[0] === t) ? t : settings.oled ? "oled" : "graphite";
+  return THEMES.some((x) => x[0] === t) || CONSOLE_EXTRA.some((x) => x[0] === t) ? t : settings.oled ? "oled" : "graphite";
 };
 let autoTheme = "";
 // Theme effects are opt-in: performance comes first, so motion is off until it is chosen.
@@ -75,7 +155,44 @@ const markBars = (f1, f2, f3, track, rx = 1.1, x = [6, 11, 16], top = 5, h = 14)
   return x.map((xx, k) => (track ? '<rect x="' + xx + '" y="' + top + '" width="2.2" height="' + h + '" rx="' + rx + '" fill="' + track + '"/>' : "")
     + '<rect x="' + xx + '" y="' + (top + h - fills[k][1]) + '" width="2.2" height="' + fills[k][1] + '" rx="' + rx + '" fill="' + fills[k][0] + '"/>').join("");
 };
-const BASE_MARK = '<rect x="1" y="1" width="22" height="22" rx="6" fill="var(--panel-hi)"/>' + markBars("var(--amber)", "var(--amber)", "var(--cyan)", "var(--track)");
+// The Console variations' logos: Console's tile in each variation's module colours and key lights.
+function consoleMarks() {
+  const v = {
+    white: ["#ffffff", "#dcdce4", "#e39a12", "#2f8fe6", "#c9c9d2", "#0000002a"],
+    midnight: ["#2a3450", "#111522", "#e6eefb", "#46c6ec", "#04060b", "#ffffff24"],
+    vintage: ["#4a4038", "#221d18", "#ff9a3c", "#e5d3ac", "#0b0806", "#ffe9c430"],
+    redroom: ["#3a2d31", "#141012", "#ff5a5a", "#f2f2f5", "#050304", "#ffffff24"],
+    gold: ["#3a362e", "#171613", "#e8c27a", "#fff4dc", "#060504", "#e8c27a80"],
+    forest: ["#33403a", "#141a15", "#4fdc86", "#3fd0c0", "#040605", "#ffffff24"],
+    uv: ["#3a2d52", "#15101f", "#e45cff", "#8f7bff", "#05030a", "#ffffff24"],
+    stealth: ["#1e1e22", "#0e0e10", "#a88a4d", "#4d8696", "#030304", "#ffffff12"],
+    copper: ["#3a4049", "#191c20", "#d9824a", "#4fbfa8", "#050607", "#ffffff24"],
+    contrast: ["#000", "#000", "#ffd400", "#00e5ff", "#000", "#ffffff"],
+    glass: ["#7c6bd6", "#3a2a7a", "#ffd27a", "#8ae6ff", "#ffffff40", "#ffffffcc"],
+    halo: ["#20202c", "#07070b", "#f2b443", "#b6a8ff", "#040406", "#b6a8ff66"],
+    abyss: ["#0f3550", "#020812", "#f2b443", "#3ff2d6", "#01060c", "#3ff2d680"],
+    neon: ["#1c1533", "#0b0818", "#f2b443", "#46c6ec", "#05030b", "#ff2e97"],
+    overclock: ["#232835", "#0a0b10", "#f2b443", "#00e5ff", "#06070a", "#00e5ff"],
+    oled: ["#000", "#000", "#f2b443", "#46c6ec", "#111116", "#303037"],
+    nordic: ["#71807a", "#4b5853", "#f2b443", "#46c6ec", "#3c4743", "#ffffff40"],
+    aero: ["#8fdcff", "#1590d6", "#ffd27a", "#ffffff", "#0a4a7a40", "#0d6fb0"],
+    terminal: ["#0d301a", "#010603", "#f2b443", "#46c6ec", "#010603", "#0f4a22"],
+    riso: ["#fbf8f1", "#efe9dc", "#f2a91f", "#0078bf", "#0078bf33", "#0078bf"],
+    frost: ["#ffffff", "#e3ddf7", "#f2a91f", "#2fb8e6", "#5a4fa033", "#ffffff"],
+    pearl: ["#ffffff", "#ecebf4", "#f2a91f", "#8a7cff", "#25233a22", "#b6a8ff"],
+    lagoon: ["#e9fbfa", "#9fe6e0", "#f2a91f", "#2fb8e6", "#0a5a5a26", "#3fcfbf"],
+    daylight: ["#ffffff", "#f1edf7", "#f2a91f", "#2fb8e6", "#3a245022", "#ff5fb0"],
+    arctic: ["#ffffff", "#e3e8ef", "#f2a91f", "#00c8e8", "#1d243322", "#00c8e8"],
+    paper: ["#ffffff", "#ffffff", "#f2a91f", "#2fb8e6", "#11111422", "#d8d8de"],
+    sakura: ["#fffaf6", "#f6dde2", "#f2a91f", "#2fb8e6", "#7a3a4a22", "#e8c9c9"],
+    bubblegum: ["#ffffff", "#ffd6ea", "#f2a91f", "#2fb8e6", "#c0407a22", "#f59ac6"],
+    block: ["#ffe24a", "#ffd21a", "#f2a91f", "#2fb8e6", "#1a1a1a22", "#1a1a1a"],
+    transit: ["#ffffff", "#e9ecef", "#f2a91f", "#0a6ebd", "#13202c22", "#c9ced4"],
+  };
+  return Object.fromEntries(Object.entries(v).map(([k, [top, bot, a, b, track, edge]]) => ["console-" + k,
+    '<defs><linearGradient id="bm-c' + k + '" x2="0" y2="1"><stop stop-color="' + top + '"/><stop offset="1" stop-color="' + bot + '"/></linearGradient></defs><rect x="1" y="1" width="22" height="22" rx="6" fill="url(#bm-c' + k + ')" stroke="' + edge + '"/>' + markBars(a, a, b, track)]));
+}
+const BASE_MARK ='<rect x="1" y="1" width="22" height="22" rx="6" fill="var(--panel-hi)"/>' + markBars("var(--amber)", "var(--amber)", "var(--cyan)", "var(--track)");
 const THEME_LOGOS = {
   oled: '<rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="#000" stroke="#2c2c33"/>' + markBars("#ffb000", "#ffb000", "#00d5ff", "#111116"),
   aero: '<defs><linearGradient id="bm-ae" x2="0" y2="1"><stop stop-color="#8fdcff"/><stop offset="1" stop-color="#1590d6"/></linearGradient></defs><rect x="1" y="1" width="22" height="22" rx="7" fill="url(#bm-ae)" stroke="#0d6fb0" stroke-width=".6"/>' + markBars("#fff", "#fff", "#c9f7c1", "#ffffff40") + '<path d="M1.5 8a6.5 6.5 0 0 1 6.5-6.5h8A6.5 6.5 0 0 1 22.5 8v2H1.5z" fill="#fff" fill-opacity=".35"/>',
@@ -96,6 +213,8 @@ const THEME_LOGOS = {
   lacquer: '<defs><radialGradient id="bm-lq" cx=".3" cy="0" r="1.1"><stop stop-color="#e0606e"/><stop offset=".4" stop-color="#b3001b"/><stop offset="1" stop-color="#4a000b"/></radialGradient></defs><rect x="1" y="1" width="22" height="22" rx="6" fill="url(#bm-lq)"/><path d="M1.6 9.5 9.5 1.6h3.4L1.6 12.9z" fill="#ffffff38"/>' + markBars("#fff", "#fff", "#fff", "#00000045"),
   ceramic: '<rect x="1" y="1" width="22" height="22" rx="8" fill="#fbfbf9" stroke="#00000014" stroke-width=".6"/><ellipse cx="9" cy="4.5" rx="6" ry="2" fill="#fff"/>' + markBars("#2448a8", "#5f9a84", "#c8643c", "#00000014"),
   graphite: '<rect x="1" y="1" width="22" height="22" rx="7" fill="#1d1e23" stroke="#ffffff24" stroke-width=".8"/>' + markBars("#7b93ff", "#7b93ff", "#3ddc97", "#2c2d34"),
+  console: '<defs><linearGradient id="bm-cm" x2="0" y2="1"><stop stop-color="#45454f"/><stop offset="1" stop-color="#1b1b21"/></linearGradient></defs><rect x="1" y="1" width="22" height="22" rx="6" fill="url(#bm-cm)" stroke="#ffffff24"/>' + markBars("#f2b443", "#f2b443", "#46c6ec", "#0a0a0d"),
+  ...consoleMarks(),
   abyss: '<defs><radialGradient id="bm-ab" cx=".5" cy=".1" r="1"><stop stop-color="#0f4a66"/><stop offset=".6" stop-color="#06182a"/><stop offset="1" stop-color="#020812"/></radialGradient></defs><rect x="1" y="1" width="22" height="22" rx="7" fill="url(#bm-ab)" stroke="#3ff2d666" stroke-width=".6"/>' + markBars("#3ff2d6", "#3ff2d6", "#7fb8ff", "#7fe9ff1f") + '<circle cx="18.6" cy="4.4" r=".8" fill="#e6fffb" opacity=".8"/><circle cx="4.8" cy="7.2" r=".5" fill="#e6fffb" opacity=".5"/>',
   nordic: '<defs><radialGradient id="bm-no" cx=".5" cy="0" r="1.1"><stop stop-color="#71807a"/><stop offset="1" stop-color="#4b5853"/></radialGradient></defs><rect x="1" y="1" width="22" height="22" rx="7" fill="url(#bm-no)"/>' + markBars("#f5f2ec", "#f5f2ec", "#d9774b", "#0000003a"),
 };
@@ -136,11 +255,30 @@ function applyTheme() {
   document.body.dataset.themeMotion = themeMotion();
   paintBrandMark(document.body.dataset.theme);
   fillThemeFx(document.body.dataset.theme);
+  paintLightBtn();
   // Fonts and spacing change with the theme, so strips must be re-sized to their names.
   lastSizes = "";
   requestAnimationFrame(() => sizeToNames());
   document.fonts.ready.then(() => requestAnimationFrame(fitNames));
 }
+// Logos for the partners: the same mark as the theme they pair with.
+for (const [id] of CONSOLE_EXTRA) if (!THEME_LOGOS[id]) THEME_LOGOS[id] = THEME_LOGOS[CONSOLE_PAIRS[id]];
+
+// The sun/moon button: shown on Console themes, it swaps to the partner and saves it like a picked theme.
+function paintLightBtn() {
+  const b = $("#lightBtn"); if (!b) return;
+  const t = document.body.dataset.theme, partner = CONSOLE_PAIRS[t];
+  b.hidden = !partner;
+  if (!partner) return;
+  const light = CONSOLE_LIGHT.has(t), label = light ? "Switch to the dark version" : "Switch to the light version";
+  b.dataset.light = String(light); b.title = label; b.setAttribute("aria-label", label);
+}
+$("#lightBtn")?.addEventListener("click", () => {
+  const partner = CONSOLE_PAIRS[document.body.dataset.theme];
+  if (!partner) return;
+  settings.theme = partner; settings.oled = false;
+  applyTheme(); renderThemes(); saveSettings();
+});
 function renderThemes() {
   $("#themeMotion").value = themeMotion();
   renderThemePool();
@@ -166,7 +304,7 @@ function renderThemes() {
       grid.appendChild(b);
     }
   }
-  const cur = currentTheme();
+  const cur0 = currentTheme(), cur = THEMES.some((x) => x[0] === cur0) ? cur0 : CONSOLE_PAIRS[cur0] || cur0;
   const cards = [...grid.querySelectorAll(".theme-card")];
   cards.forEach((b) => b.setAttribute("aria-checked", String(b.dataset.theme === cur)));
   // Closed: show three (the one in use plus the first others); the button shows the rest.

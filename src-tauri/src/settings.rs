@@ -378,7 +378,7 @@ pub fn theme(s: &Value) -> String {
         | Some("titanium") | Some("afterburner") | Some("opal") | Some("onyx")
         | Some("afterhours") | Some("caldera") | Some("blueprint") | Some("letterpress")
         | Some("eventhorizon") | Some("lunar") | Some("observatory") | Some("mission")
-        | Some("sumi") | Some("console") => "graphite".into(),
+        | Some("sumi") => "graphite".into(),
         Some("hadal") => "glass".into(),
         Some("sticker") => "block".into(),
         // Retired in 0.22: each moves to the closest theme that stays.
@@ -466,7 +466,8 @@ mod tests {
         assert_eq!(t("overclock"), "glitch");
         assert_eq!(t("outrun"), "neon");
         assert_eq!(t("sumi"), "graphite");
-        assert_eq!(t("console"), "graphite");
+        // Console is back (restored from 0.21.3), so it is kept as it is.
+        assert_eq!(t("console"), "console");
         assert_eq!(theme(&serde_json::json!({})), "graphite");
         assert_eq!(t("halo"), "holo");
         assert_eq!(t("holo"), "holo");
