@@ -61,6 +61,20 @@ const THEMES = [
   ["riso", "Riso", "A risograph zine: fluoro pink and blue ink slightly off-register, halftone meters and sticker faders"],
   ["bricks", "Bricks", "Toy building bricks: glossy plastic channels with studs, on a baseplate, with brick faders"],
   ["clay", "Clay", "Claymation: lumpy, hand-pressed clay channels with fingerprints, rolled-clay meters and clay-ball faders"],
+  // Clay variations: Clay's channels with Console's fader cap modelled in clay (themes.css, "Clay family").
+  ["clay-cream", "Cream Clay", "Clay's hand-pressed channels with ridged cream clay fader caps, each with a roll of clay in the channel's colour"],
+  ["clay-terracotta", "Terracotta Clay", "Warm unglazed pottery with thrown rings, and fired red clay fader caps"],
+  ["clay-playdough", "Play Dough", "Bright toy-box colours, with fader caps in each channel's colour"],
+  ["clay-midnight", "Midnight Clay", "The dark one: deep-coloured clay in a plum night, with cream clay fader caps"],
+  ["clay-celadon", "Celadon Clay", "Soft green glazes with a glossy shine, and glazed fader caps"],
+  ["clay-stoneware", "Black Stoneware", "Dark speckled stoneware edged in each channel's colour, with ridged stone fader caps"],
+  ["clay-sugar", "Sugar Paste Clay", "Soft pastel sugar paste, with pillowy fader caps dented by a finger"],
+  ["clay-moss", "Moss Clay", "Earthy olive and ochre clay, with dark moss fader caps"],
+  ["clay-sunset", "Sunset Clay", "Apricot, rose and plum clay in evening light, with apricot fader caps"],
+  ["clay-lavender", "Lavender Clay", "One soft lilac clay for every channel, with fader caps in each channel's colour"],
+  ["clay-cocoa", "Cocoa Clay", "Coffee and caramel clay, with dark chocolate fader caps"],
+  ["clay-ocean", "Ocean Clay", "Sea-blue, teal and sand clay, with sandy fader caps"],
+  ["clay-pebble", "Pebble Clay", "One warm grey clay for every channel, with smooth fader caps in each channel's colour"],
   ["bubblegum", "Bubblegum", "Pink, sparkly and cute, with heart faders and emoji icons"],
 ];
 // Before themes there was only "Pure black for OLED" (settings.oled).
@@ -81,7 +95,7 @@ const RETIRED = {
 };
 // Said once, to anyone still on a theme retired in this version: [its name, where it went].
 const RETIRED_NOTICE = { halo: ["Halo", "Holo"], overclock: ["Overclock", "Glitch"], outrun: ["Outrun", "Neon"] };
-// Light and dark partners: the sun/moon button in the top bar swaps a Console theme for its partner.
+// Light and dark partners: the sun/moon button in the top bar swaps a theme for its partner.
 // The partners missing from THEMES are here; the button reaches them, Settings shows their partner's card.
 const CONSOLE_EXTRA = [
   ["console-midnight-light", "Console Midnight Blue Light", "The light version of Midnight Blue: a pale blue-grey broadcast desk"],
@@ -101,6 +115,38 @@ const CONSOLE_EXTRA = [
   ["console-bubblegum-dark", "Bubblegum Console Dark", "The dark version of Bubblegum Console: deep berry with pink pillow modules"],
   ["console-block-dark", "Block Console Dark", "The dark version of Block Console: charcoal bricks with yellow outlines"],
   ["console-transit-dark", "Transit Console Dark", "The dark version of Transit Console: a night station with a route stripe"],
+  ["light-graphite", "Graphite Light", "The light version of Graphite"],
+  ["light-oled", "OLED Light", "The light version of OLED"],
+  ["light-holo", "Holo Light", "The light version of Holo"],
+  ["light-abyss", "Abyss Light", "The light version of Abyss"],
+  ["light-snowfall", "Snowfall Light", "The light version of Snowfall"],
+  ["light-glass", "Glass Light", "The light version of Glass"],
+  ["light-lacquer", "Lacquer Light", "The light version of Lacquer"],
+  ["light-neon", "Neon Light", "The light version of Neon"],
+  ["light-terminal", "Terminal Light", "The light version of Terminal"],
+  ["light-glitch", "Glitch Light", "The light version of Glitch"],
+  ["light-arcade", "Arcade Light", "The light version of Arcade"],
+  ["dark-ceramic", "Ceramic Dark", "The dark version of Ceramic"],
+  ["dark-block", "Block Dark", "The dark version of Block"],
+  ["dark-transit", "Transit Dark", "The dark version of Transit"],
+  ["dark-nordic", "Nordic Dark", "The dark version of Nordic"],
+  ["dark-sakura", "Sakura Dark", "The dark version of Sakura"],
+  ["dark-aero", "Aero Dark", "The dark version of Aero"],
+  ["dark-riso", "Riso Dark", "The dark version of Riso"],
+  ["dark-bricks", "Bricks Dark", "The dark version of Bricks"],
+  ["dark-clay", "Clay Dark", "The dark version of Clay"],
+  ["dark-bubblegum", "Bubblegum Dark", "The dark version of Bubblegum"],
+  ["clay-terracotta-dark", "Terracotta Clay Dark", "The dark version of Terracotta Clay"],
+  ["clay-playdough-dark", "Play Dough Dark", "The dark version of Play Dough"],
+  ["clay-celadon-dark", "Celadon Clay Dark", "The dark version of Celadon Clay"],
+  ["clay-stoneware-light", "Black Stoneware Light", "The light version of Black Stoneware"],
+  ["clay-sugar-dark", "Sugar Paste Clay Dark", "The dark version of Sugar Paste Clay"],
+  ["clay-moss-dark", "Moss Clay Dark", "The dark version of Moss Clay"],
+  ["clay-sunset-dark", "Sunset Clay Dark", "The dark version of Sunset Clay"],
+  ["clay-lavender-dark", "Lavender Clay Dark", "The dark version of Lavender Clay"],
+  ["clay-cocoa-dark", "Cocoa Clay Dark", "The dark version of Cocoa Clay"],
+  ["clay-ocean-dark", "Ocean Clay Dark", "The dark version of Ocean Clay"],
+  ["clay-pebble-dark", "Pebble Clay Dark", "The dark version of Pebble Clay"],
 ];
 const CONSOLE_PAIRS = Object.fromEntries([
   ["console", "console-white"],
@@ -127,8 +173,41 @@ const CONSOLE_PAIRS = Object.fromEntries([
   ["console-bubblegum", "console-bubblegum-dark"],
   ["console-block", "console-block-dark"],
   ["console-transit", "console-transit-dark"],
+  ["clay-cream", "clay-midnight"],
+  ["graphite", "light-graphite"],
+  ["oled", "light-oled"],
+  ["holo", "light-holo"],
+  ["abyss", "light-abyss"],
+  ["snowfall", "light-snowfall"],
+  ["glass", "light-glass"],
+  ["lacquer", "light-lacquer"],
+  ["neon", "light-neon"],
+  ["terminal", "light-terminal"],
+  ["glitch", "light-glitch"],
+  ["arcade", "light-arcade"],
+  ["ceramic", "dark-ceramic"],
+  ["block", "dark-block"],
+  ["transit", "dark-transit"],
+  ["nordic", "dark-nordic"],
+  ["sakura", "dark-sakura"],
+  ["aero", "dark-aero"],
+  ["riso", "dark-riso"],
+  ["bricks", "dark-bricks"],
+  ["clay", "dark-clay"],
+  ["bubblegum", "dark-bubblegum"],
+  ["clay-terracotta", "clay-terracotta-dark"],
+  ["clay-playdough", "clay-playdough-dark"],
+  ["clay-celadon", "clay-celadon-dark"],
+  ["clay-stoneware", "clay-stoneware-light"],
+  ["clay-sugar", "clay-sugar-dark"],
+  ["clay-moss", "clay-moss-dark"],
+  ["clay-sunset", "clay-sunset-dark"],
+  ["clay-lavender", "clay-lavender-dark"],
+  ["clay-cocoa", "clay-cocoa-dark"],
+  ["clay-ocean", "clay-ocean-dark"],
+  ["clay-pebble", "clay-pebble-dark"],
 ].flatMap(([d, l]) => [[d, l], [l, d]]));
-const CONSOLE_LIGHT = new Set(["console-white", "console-frost", "console-pearl", "console-lagoon", "console-daylight", "console-arctic", "console-paper", "console-midnight-light", "console-vintage-light", "console-redroom-light", "console-gold-light", "console-forest-light", "console-uv-light", "console-stealth-light", "console-copper-light", "console-contrast-light", "console-terminal-light", "console-nordic", "console-aero", "console-riso", "console-sakura", "console-bubblegum", "console-block", "console-transit"]);
+const CONSOLE_LIGHT = new Set(["console-white", "console-frost", "console-pearl", "console-lagoon", "console-daylight", "console-arctic", "console-paper", "console-midnight-light", "console-vintage-light", "console-redroom-light", "console-gold-light", "console-forest-light", "console-uv-light", "console-stealth-light", "console-copper-light", "console-contrast-light", "console-terminal-light", "console-nordic", "console-aero", "console-riso", "console-sakura", "console-bubblegum", "console-block", "console-transit", "light-graphite", "light-oled", "light-holo", "light-abyss", "light-snowfall", "light-glass", "light-lacquer", "light-neon", "light-terminal", "light-glitch", "light-arcade", "ceramic", "block", "transit", "nordic", "sakura", "aero", "riso", "bricks", "clay", "bubblegum", "clay-cream", "clay-terracotta", "clay-playdough", "clay-celadon", "clay-stoneware-light", "clay-sugar", "clay-moss", "clay-sunset", "clay-lavender", "clay-cocoa", "clay-ocean", "clay-pebble"]);
 const currentTheme = () => {
   const t = RETIRED[settings.theme] || settings.theme;
   return THEMES.some((x) => x[0] === t) || CONSOLE_EXTRA.some((x) => x[0] === t) ? t : settings.oled ? "oled" : "graphite";
@@ -155,6 +234,12 @@ const markBars = (f1, f2, f3, track, rx = 1.1, x = [6, 11, 16], top = 5, h = 14)
   return x.map((xx, k) => (track ? '<rect x="' + xx + '" y="' + top + '" width="2.2" height="' + h + '" rx="' + rx + '" fill="' + track + '"/>' : "")
     + '<rect x="' + xx + '" y="' + (top + h - fills[k][1]) + '" width="2.2" height="' + fills[k][1] + '" rx="' + rx + '" fill="' + fills[k][0] + '"/>').join("");
 };
+// The Clay variations' logos: Clay's slab in each variation's clay.
+function clayMarks() {
+  const v = { cream: ["#f0dcc0", "#e2725b"], terracotta: ["#c2572f", "#fff1e0"], playdough: ["#3f9bf5", "#ffffff"], midnight: ["#4a3a58", "#f3a48f"], celadon: ["#7fbfa2", "#ffffff"], stoneware: ["#3b3733", "#e0a043"], sugar: ["#ffb3cd", "#ffffff"], moss: ["#7f8f4e", "#fdf6df"], sunset: ["#f47a90", "#fff0dc"], lavender: ["#a58ad6", "#ffffff"], cocoa: ["#623b25", "#fff1dd"], ocean: ["#3f9fae", "#fff6e2"], pebble: ["#b8b2aa", "#a8432c"] };
+  return Object.fromEntries(Object.entries(v).map(([k, [slab, bars]]) => ["clay-" + k,
+    '<path d="M3 3.5c5-3 13-3 18 0 2.2 5 2.2 12 0 16.5-5 3-13 3-18 0-2.2-5-2.2-11.5 0-16.5z" fill="' + slab + '" stroke="#00000024"/><path d="M4 5c4-2 10-2 15-.5" stroke="#ffffff70" stroke-width="1.4" fill="none" stroke-linecap="round"/>' + markBars(bars, bars, bars, "#00000026", 1.1)]));
+}
 // The Console variations' logos: Console's tile in each variation's module colours and key lights.
 function consoleMarks() {
   const v = {
@@ -215,6 +300,7 @@ const THEME_LOGOS = {
   graphite: '<rect x="1" y="1" width="22" height="22" rx="7" fill="#1d1e23" stroke="#ffffff24" stroke-width=".8"/>' + markBars("#7b93ff", "#7b93ff", "#3ddc97", "#2c2d34"),
   console: '<defs><linearGradient id="bm-cm" x2="0" y2="1"><stop stop-color="#45454f"/><stop offset="1" stop-color="#1b1b21"/></linearGradient></defs><rect x="1" y="1" width="22" height="22" rx="6" fill="url(#bm-cm)" stroke="#ffffff24"/>' + markBars("#f2b443", "#f2b443", "#46c6ec", "#0a0a0d"),
   ...consoleMarks(),
+  ...clayMarks(),
   abyss: '<defs><radialGradient id="bm-ab" cx=".5" cy=".1" r="1"><stop stop-color="#0f4a66"/><stop offset=".6" stop-color="#06182a"/><stop offset="1" stop-color="#020812"/></radialGradient></defs><rect x="1" y="1" width="22" height="22" rx="7" fill="url(#bm-ab)" stroke="#3ff2d666" stroke-width=".6"/>' + markBars("#3ff2d6", "#3ff2d6", "#7fb8ff", "#7fe9ff1f") + '<circle cx="18.6" cy="4.4" r=".8" fill="#e6fffb" opacity=".8"/><circle cx="4.8" cy="7.2" r=".5" fill="#e6fffb" opacity=".5"/>',
   nordic: '<defs><radialGradient id="bm-no" cx=".5" cy="0" r="1.1"><stop stop-color="#71807a"/><stop offset="1" stop-color="#4b5853"/></radialGradient></defs><rect x="1" y="1" width="22" height="22" rx="7" fill="url(#bm-no)"/>' + markBars("#f5f2ec", "#f5f2ec", "#d9774b", "#0000003a"),
 };
@@ -254,7 +340,7 @@ function applyTheme() {
   document.body.dataset.theme = RETIRED[autoTheme] || autoTheme || currentTheme();
   document.body.dataset.themeMotion = themeMotion();
   paintBrandMark(document.body.dataset.theme);
-  fillThemeFx(document.body.dataset.theme);
+  fillThemeFx(document.body.dataset.theme.replace(/^(light|dark)-/, "")); // a partner drifts what its theme does
   paintLightBtn();
   // Fonts and spacing change with the theme, so strips must be re-sized to their names.
   lastSizes = "";
@@ -264,7 +350,7 @@ function applyTheme() {
 // Logos for the partners: the same mark as the theme they pair with.
 for (const [id] of CONSOLE_EXTRA) if (!THEME_LOGOS[id]) THEME_LOGOS[id] = THEME_LOGOS[CONSOLE_PAIRS[id]];
 
-// The sun/moon button: shown on Console themes, it swaps to the partner and saves it like a picked theme.
+// The sun/moon button: it swaps to the partner and saves it like a picked theme.
 function paintLightBtn() {
   const b = $("#lightBtn"); if (!b) return;
   const t = document.body.dataset.theme, partner = CONSOLE_PAIRS[t];
