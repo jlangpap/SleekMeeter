@@ -7056,4 +7056,4 @@ body:is([data-theme="light-abyss"], [data-theme="light-snowfall"], [data-theme="
 :root body[data-theme="light-arcade"][data-theme][data-theme] :is(.btn.primary, .update-btn):hover { background: #3a1c80; color: #fff; }
 :root body[data-theme="light-neon"][data-theme][data-theme] :is(.btn, .route, .tog, .keys, .wc, .menu button, .linkish):not([aria-pressed="true"], .primary, .update-btn, .close):hover { color: #0a4a63; }
 :root body[data-theme="light-neon"][data-theme][data-theme] .wc.close:hover { background: #b0123f; color: #fff; }
-:root body[data-theme="light-neon"][data-theme][data-theme] .dlg :is(.tog, .btn)[aria-pressed="true"]:not(.primary):hover { color: #0a4a63; }
+:root body[data-theme="light-neon"][data-theme][data-theme] .dlg :is(.tog, .btn)[aria-pressed="true"]:not(.primary, .mute):hover { color: #0a4a63; }
