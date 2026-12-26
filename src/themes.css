@@ -4344,3 +4344,7 @@ a[data-setup-page], .about-pop-list a, .theme-more, .linkish { color: var(--acce
 :root body[data-theme="console-aero-dark"] { --muted: #93bbdc; }
 /* A lit Mute in mini mode and Apps: white on the darker reds. */
 :root body:is([data-theme="console-nordic"], [data-theme="console-contrast-light"], [data-theme="console-stealth-light"]) :is(.mini-row, .app-row) .tog.mute[aria-pressed="true"] { color: #fff; }
+/* Pointed at: keep dark-on-light and light-on-dark. */
+:root body:is([data-theme="console-riso"], [data-theme="console-nordic"], [data-theme="console-aero"]) :is(.btn.primary, .update-btn):hover { background: var(--amber); filter: brightness(.92); }
+:root body[data-theme="console-nordic"] :is(.strip, .mini-row) :is(.route, .tog):not([aria-pressed="true"]):hover { background: #fff; color: var(--key-ink); }
+:root body[data-theme="console-glass"] :is(.btn:not(.primary), .route, .tog, .fx-tag):not([aria-pressed="true"]):hover { background-color: #ffffff1c; background-image: none; }
